@@ -40,7 +40,7 @@ The firmware runs every day on the developer's radio. On this wiki:
 
 | Works on air | Host-tested only |
 |---|---|
-| Receiver, all modes; FT8/FT4; WSPR; APRS; AIS; SSTV | CW, CW-DEEP, RTTY, RTTY-DEEP, radiosondes, Horus, POCSAG, Meshtastic, NAVTEX, WEFAX, M17 |
+| Receiver, all modes; FT8/FT4; WSPR; APRS; AIS; SSTV; POCSAG; Meshtastic; WEFAX | CW, CW-DEEP, RTTY, RTTY-DEEP, radiosondes, Horus, NAVTEX, M17 |
 
 The repository's `docs/ROADMAP.md` has the full status.
 

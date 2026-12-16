@@ -52,11 +52,11 @@ command `qth`.
 | HORUS | Amateur high-altitude balloons | Host-tested |
 | APRS | Packet positions and messages, 145.175 MHz | On air |
 | AIS | Ship positions and names | On air |
-| POCSAG | Pagers | Host-tested |
+| POCSAG | Pagers | On air |
 | SSTV | Slow-scan TV pictures | On air |
-| MESH | Meshtastic LoRa | Host-tested |
+| MESH | Meshtastic LoRa | On air |
 | NAVTEX | Marine safety messages | Host-tested |
-| WEFAX | HF weather fax | Host-tested |
+| WEFAX | HF weather fax | On air |
 | M17 | M17 digital voice/data headers and text | Host-tested |
 
 ---
