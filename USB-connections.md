@@ -39,7 +39,7 @@ Type `help` for the full list. The main commands:
 | `mycall CALL` | Your call sign, for FT8/FT4 |
 | `qth LOCATOR` | Your Maidenhead locator |
 | `mem N HZ MODE`, `mem N off` | Set or clear BAND memory N (1–50) |
-| `gain N`, `att N`, `lna on\|off`, `mixer on\|off`, `preamp on\|off` | Receiver gain controls |
+| `gain N`, `att N`, `lna on\|off\|auto`, `mixer on\|off`, `preamp on\|off` | Receiver gain controls |
 | `out hp\|spk\|both` | Audio output |
 | `utc MS` | Set the clock (used by `make settime`) |
 | `usbaudio` | Restart once with USB audio on |

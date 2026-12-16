@@ -72,6 +72,13 @@ EN1 / EN2 reverse (knob direction), Vbat control, SW antenna, PREAMP, ATT, RF GA
 LNA/MIX1 and MIX/MIX2 gain reduction, F correct (frequency correction in Hz), USB
 audio (see [[USB connections|USB-connections]]), Haptic, Set Clock and Set Grid.
 
+- **LNA/MIX1 GR** (a tap steps it): Disable, Enable or **Auto**. Auto turns the tuner's
+  LNA gain reduction on between 1.8 and 4.5 MHz (160 and 80 m) only. Without the
+  optional HF board's band filters, strong medium-wave broadcast stations reach the
+  tuner and, at night, mix into false AM "stations" on 80 m. The gain reduction removes
+  them. At night on 80 m the band's own noise is usually far stronger than the radio's,
+  so little sensitivity is lost. A medium-wave reject filter in the antenna lead is the
+  alternative that keeps full gain.
 - **Haptic** (a tap steps it): feedback for each button tap: Off, Audio (a click),
   Flash (the screen inverts for about 60 ms) or Both.
 - The attenuator, LF preselector and SW antenna select need the optional HF board. They
