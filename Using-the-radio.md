@@ -124,6 +124,13 @@ averaging and scale, **FFT color** (a tap steps through Rainbow, Turbo, Inferno,
 and Okabe-Ito, a palette for colour-blind users), the split between spectrum and
 waterfall, and the waterfall speed and gain.
 
+**DC reject** (on by default) removes the spike at the centre of the scope at 1× zoom.
+The spike is the tuner's own low-frequency noise around its LO, which sits 12 kHz
+below the tuned frequency (at 2× and 4× it is 12 kHz left of centre). The scope
+learns its shape over a couple of seconds and flattens it; a real signal there still
+shows. Only the scope and waterfall change: what you hear is unaffected. Set it to
+Disable to see the raw spectrum.
+
 ### MODE
 
 ![SELECT MODE](images/mode.png)
