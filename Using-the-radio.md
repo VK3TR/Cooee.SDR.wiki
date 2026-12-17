@@ -70,7 +70,7 @@ On-off tiles switch with a tap. Some list tiles also step with a tap (noted belo
 
 EN1 / EN2 reverse (knob direction), Vbat control, SW antenna, PREAMP, ATT, RF GAIN,
 LNA/MIX1 and MIX/MIX2 gain reduction, F correct (frequency correction in Hz), USB
-audio (see [[USB connections|USB-connections]]), Haptic, Set Clock and Set Grid.
+audio (see [[USB connections|USB-connections]]), Haptic, Set Clock, Set Grid and HW Status.
 
 - **LNA/MIX1 GR** (a tap steps it): Disable, Enable or **Auto**. Auto turns the tuner's
   LNA gain reduction on between 1.8 and 4.5 MHz (160 and 80 m) only. Without the
@@ -106,6 +106,23 @@ character and turn the volume knob. The centre of the locator square shows below
 
 The balloon, APRS, AIS and Meshtastic decoders use it to show the distance and bearing
 to each station. The console command `qth` does the same.
+
+### HW Status
+
+![HW Status](images/hw-status.png)
+
+The radio's main hardware on the left, and how it is being used on the right, updated
+every second:
+
+| Left | Right |
+|---|---|
+| Firmware version, processor and its revision, CPU clock | DSP load: the share of the CPU the receiver's signal processing takes |
+| Flash and SRAM size | Heap and stack in use (decoders take heap only while selected) |
+| Tuner (MSI001) and audio codec (NAU88C22) | Firmware size, against the 1 MB the USB update can write |
+| Display and touch controller | I/Q sample rate and blocks per second (78 when all is well) |
+| Reference oscillator: the 22 MHz TCXO, or the internal fallback if it failed | Audio underruns, battery, USB audio state, time since power-on |
+
+Tap anywhere on it to go back to HARD.
 
 ### AUDIO
 
