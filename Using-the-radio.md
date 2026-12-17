@@ -81,8 +81,11 @@ audio (see [[USB connections|USB-connections]]), Haptic, Set Clock, Set Grid and
   alternative that keeps full gain.
 - **Haptic** (a tap steps it): feedback for each button tap: Off, Audio (a click),
   Flash (the screen inverts for about 60 ms) or Both.
-- The attenuator, LF preselector and SW antenna select need the optional HF board. They
-  are untested, and the antenna select is not implemented yet.
+- The attenuator, LF preselector and SW antenna select need the optional HF board
+  ("SDR Front End", antenna socket on the board). The firmware powers the board and
+  drives its relay like stock: SW antenna Hi-Z applies only at or below 50 MHz, above
+  that the relay is always on 50 Ohm. Reception with the board is confirmed by a tester;
+  the attenuator, preselector and Hi-Z path are not checked yet.
 
 ### Set Clock
 
