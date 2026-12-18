@@ -9,8 +9,8 @@ rendered by the firmware's own screen code in the PC test, with test data.*
 ## Choosing a decoder
 
 Open **MODE** and tap the **Decoder** tile. The SELECT DECODER screen has one button
-per decoder, and **None**. Tap one: it becomes the decoder and you return to MODE. With
-the Decoder tile selected, the volume knob also steps through them.
+per decoder, and **None**. Tap one: it becomes the decoder and you return to the main screen. On
+this screen the volume knob also steps through them.
 
 ![SELECT DECODER](images/decoders.png)
 

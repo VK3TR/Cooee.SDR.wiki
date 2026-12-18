@@ -164,8 +164,9 @@ Disable to see the raw spectrum.
 ![SELECT MODE](images/mode.png)
 
 The demodulator (USB, LSB, AM, NFM, WFM, CW, SAM), the **Decoder** tile, **Min SNR**
-(hides weaker FT8, FT4 and WSPR decodes), and the RTTY settings. Tap AM again to switch
-between AM and AM BC (broadcast filter).
+(hides weaker FT8, FT4 and WSPR decodes), and the RTTY settings. A tap on a demodulator
+chooses it and returns to the main screen. In AM, tap AM again to switch between AM and
+AM BC (broadcast filter).
 
 - The **Decoder** tile opens the decoder choice. See [[Decoders]].
 - **RTTY baud, RTTY shift, RTTY reverse** (a tap steps each one): fixed values or
@@ -176,7 +177,7 @@ between AM and AM BC (broadcast filter).
 ![BAND memories](images/band.png)
 
 50 memory channels on 5 pages; the tuning knob changes the page. **Tap** a cell to
-recall it, **hold** it to store the current frequency and mode. Pages 4 and 5 come set
+recall it and return to the main screen, **hold** it to store the current frequency and mode. Pages 4 and 5 come set
 with the NAVTEX and radiofax frequencies (see [[Decoders]]). The console command `mem`
 also sets memories.
 
