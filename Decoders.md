@@ -72,12 +72,7 @@ shows the time, SNR, time offset, audio frequency and the message, for example
 - Set your call sign with the console command `mycall`: the decoder then also tries
   harder for messages that contain your call.
 - **Min SNR** in MODE hides weaker decodes.
-- **Audio scope:** while FT8 or FT4 is on, the spectrum and waterfall show the audio
-  from 0 to 3 kHz, as the WSJT-X wide graph does: 0 Hz at the left, a label every
-  500 Hz, 6.25 Hz (one FT8 tone spacing) per pixel. The receive filter is shaded.
-  The picture is relative: the noise sits near the bottom of the scale whatever the
-  AGC does, and VISUAL > FFT scale, WTF gain, WTF delay and FFT color apply. A tap
-  does not tune in this view.
+- The scope and the spot map: see [Audio scope and spot map](#audio-scope-and-spot-map).
 
 ## WSPR
 
@@ -85,22 +80,42 @@ Set the dial 1.5 kHz below the WSPR window (for example 14.0956 MHz USB on 20 m;
 choosing WSPR does this). Decodes appear after each even minute, about 114 s into the
 2-minute slot.
 
-**Spot map.** While WSPR is on, a world map takes the place of the spectrum, the
-waterfall and the decoder lines (the decodes still go to the USB console).
+- The scope and the spot map: see [Audio scope and spot map](#audio-scope-and-spot-map).
 
-![WSPR spot map, world view](images/wspr_map.png)
+## Audio scope and spot map
+
+FT8, FT4 and WSPR share two views in the place of the spectrum and waterfall.
+Choosing one of them starts on the audio scope.
+
+**Audio scope.** The spectrum and waterfall show the audio from 0 to 3 kHz, as the
+WSJT-X wide graph does: 0 Hz at the left, a label every 500 Hz, 6.25 Hz (one FT8 tone
+spacing) per pixel. The receive filter is shaded. The picture is relative: the noise
+sits near the bottom of the scale whatever the AGC does, and VISUAL > FFT scale, WTF
+gain, WTF delay and FFT color apply. A tap does not tune in this view. The decoder
+lines show under the waterfall.
+
+**Spot map.** Hold the scope or waterfall for 0.8 s: a world map takes the place of
+the scope, the waterfall and the decoder lines (the decodes still go to the USB
+console). Hold the map for 0.8 s to go back to the scope.
+
+![Spot map, world view](images/wspr_map.png)
 
 - The map is centred on the Pacific, from 60° S to 80° N. Grid lines and labels
   show the 2-character Maidenhead fields (20° × 10°).
 - The red square is your locator: set it in HARD > Set Grid (or the console command
   `qth`). Without it, the map has no paths.
-- Each station decoded in the last hour is a cyan dot at its locator, with an orange
-  great-circle line to you. One dot per call sign, at most 64.
-- **Hold a field for 0.8 s** to zoom into it: its 100 4-character squares, the
-  stations in it with their call signs, your own (MYCALL) if you are there, and the
-  paths that cross it. Hold again to go back to the world. A tap does nothing.
+- Each station heard with a locator in the last hour is a cyan dot at its locator,
+  with an orange great-circle line to you. One dot per call sign, at most 64.
+  - WSPR: every decode with a locator (types 1 and 3).
+  - FT8 and FT4: the sender of a message that ends in a locator (`CQ K1ABC FN42`,
+    `K1ABC W9XYZ EN52`). `RR73` is a sign-off, not a square. Other messages keep a
+    station already on the map fresh.
+- **Tap a field** to zoom into it: its 100 4-character squares, the stations in it
+  with their call signs, your own (MYCALL, or "home") if you are there, and the
+  paths that cross it. Tap again to go back to the world.
+- Choosing another decoder clears the map and starts on the scope.
 
-![WSPR spot map zoomed into the field QF](images/wspr_zoom.png)
+![Spot map zoomed into the field QF](images/wspr_zoom.png)
 
 *Both rendered by the host test with made-up spots. Land: Natural Earth 1:110m
 (public domain); coarse when zoomed.*

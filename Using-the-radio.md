@@ -27,9 +27,9 @@ From the top:
 7. **Buttons:** HARD, AUDIO, VISUAL, NR (switches noise reduction), MODE and BAND.
 
 Some decoders use the spectrum and waterfall area for a picture: SSTV, WEFAX, the
-QR code of a balloon's position, and the WSPR spot map (see [[Decoders]]). With FT8 or
-FT4, the spectrum and waterfall show the audio from 0 to 3 kHz instead of the radio
-band.
+QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR (see
+[[Decoders]]). With FT8, FT4 or WSPR, the spectrum and waterfall show the audio from
+0 to 3 kHz instead of the radio band; hold them for 0.8 s for the spot map.
 
 ## Knobs and touch
 
