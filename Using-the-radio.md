@@ -152,6 +152,13 @@ averaging and scale, **FFT color** (a tap steps through Rainbow, Turbo, Inferno,
 and Okabe-Ito, a palette for colour-blind users), the split between spectrum and
 waterfall, and the waterfall speed and gain.
 
+**Font** (a tap toggles) chooses the lettering for the whole screen: **Default** (DejaVu
+Sans Mono) or **Cooee** (Cooee Mono Regular and Bold, and Cooee Display Black on the
+splash screen). Each Cooee character fills the same space as the Default one, so every
+screen keeps its layout.
+
+![The Cooee font](images/font_cooee.png)
+
 **DC reject** (on by default) removes the spike at the centre of the scope at 1× zoom.
 The spike is the tuner's own low-frequency noise around its LO, which sits 12 kHz
 below the tuned frequency (at 2× and 4× it is 12 kHz left of centre). The scope
