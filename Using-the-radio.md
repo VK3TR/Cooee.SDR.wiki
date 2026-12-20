@@ -18,8 +18,7 @@ From the top:
 2. **S-meter** with the SNR, and the **frequency**. Tap the S-meter for the HARD menu.
    Tap the frequency for the keypad.
 3. **Info strip:** zoom, tuning step, the decoder (green with `*` while it is busy),
-   STEREO and the RDS station name on WFM, and the UTC clock. The clock is red when not
-   set, amber while acquiring, and green when locked to FT8 time.
+   STEREO and the RDS station name on WFM, and the UTC clock (white).
 4. **Spectrum** with the frequency scale and a red marker at the dial frequency.
 5. **Waterfall.**
 6. **Decoder lines:** three lines of decoded text when a decoder is on. Tap them to
@@ -47,6 +46,7 @@ QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR (see
 | Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. *(Cooee SDR)* |
 | Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× (160 / 80 / 40 kHz span). *(Cooee SDR)* |
 | Tap the battery icon | The FLT box shows the battery voltage for 2 s. |
+| Hold the VISUAL button 0.8 s | Inverted colours on / off (black ↔ white). Kept when the radio is off. The PC screen mirror still shows normal colours. *(Cooee SDR)* |
 | Power button, short / hold 1.5 s | Display off and on / save the settings and power off. |
 | Volume-knob button held at power-on | USB DFU bootloader, for installing firmware (as stock). |
 
@@ -140,8 +140,16 @@ Tap anywhere on it to go back to HARD.
 ![AUDIO menu](images/audio.png)
 
 Noise blanker (on, threshold, configuration 1–4), AGC mode (off, fast, medium, slow,
-long), AGC limit and gain, EQ presets, WFM stereo, noise reduction and its threshold,
-squelch and its threshold, adaptive squelch, and a manual notch with its frequency.
+long), AGC limit and gain, EQ presets, WFM stereo, the noise reduction threshold (NR
+itself is the **NR** button), squelch and its threshold, adaptive squelch, and a manual
+notch with its frequency.
+
+**Filter BW** shows the current mode's audio filter and opens FILTER BANDWIDTH: the low
+and high edges, with an arrow above and below each to move it 50 Hz. The knobs work as
+they do after a tap on the FLT box: the tuning knob moves the low edge, the volume knob
+the high edge. **Back** returns to AUDIO.
+
+![FILTER BANDWIDTH](images/filter.png)
 
 ### VISUAL
 
