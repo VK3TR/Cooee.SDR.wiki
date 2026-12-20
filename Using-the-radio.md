@@ -74,7 +74,8 @@ EN1 / EN2 reverse (knob direction), Vbat control, SW antenna, PREAMP, ATT, RF GA
 LNA/MIX1 and MIX/MIX2 gain reduction, F correct (frequency correction in Hz), USB
 audio (see [[USB connections|USB-connections]]), Haptic, Set Clock, Set Grid and HW Status.
 
-- **RF GAIN**: the tuner's IF gain, 0 to 59 dB. One step past 59 is **AGC**: the radio
+- **RF GAIN**: the tuner's IF gain, 0 to 59 dB. From 30 MHz up (VHF and higher), where
+  signals are weaker, the radio adds 20 dB to it, up to 59 dB. One step past 59 is **AGC**: the radio
   sets the gain itself. On a quiet band it rises 3 dB a second up to 59; when a strong
   signal anywhere in the receiver's 160 kHz window would overload it, the gain drops at
   once. After bursts (data, pagers) it waits before rising again, so the next burst does
