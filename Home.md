@@ -3,32 +3,34 @@
 Cooee SDR is open replacement firmware for the **Malahit-DSP1** software-defined
 receiver (STM32H743, 480 × 320 touch screen).
 
-It keeps the stock firmware's look and controls, and adds many digital-mode decoders
-that run on the radio itself. All of the code is new: the DSP chain, the user interface
+It has its own touch-screen layout, and adds many digital-mode decoders that run on
+the radio itself. All of the code is new: the DSP chain, the user interface
 and the decoders. It has no activation or licence mechanism. The licence is GPL v3.
-
-![The main screen on the radio: 20 m, FT8 decoder on](images/radio-main.png)
-
-*The main screen, captured from the radio over USB: 20 m with the FT8 decoder on.*
 
 ## What it does
 
 - **Receiver:** AM, SAM, LSB, USB, CW, NFM, and WFM mono or stereo with RDS. Variable
   filters, AGC, noise blanker, noise reduction, squelch, EQ and notch. 160 kHz span.
-- **Screen and controls:** as stock: indicator row, S-meter, frequency, spectrum,
-  waterfall, and the HARD, AUDIO, VISUAL, NR, MODE and BAND menus. Tap the spectrum to
-  tune.
-- **Decoders on the radio:** FT8, FT4, WSPR, CW, RTTY, two neural-network decoders
-  (CW-DEEP and RTTY-DEEP), weather-balloon radiosondes, Horus balloons, APRS, AIS,
-  POCSAG pagers, SSTV pictures, Meshtastic, NAVTEX, radiofax and M17.
+- **Screen and controls:** buttons for BAND, MODE, FILTER, DSP, DECODE and MENU on
+  the left, what the knobs do on the right, and the frequency, S-meter, spectrum and
+  waterfall between them. Tap the spectrum to tune. 64 memories.
+- **Decoders on the radio:** FT8, FT4, WSPR, CW, RTTY, weather-balloon radiosondes,
+  Horus balloons, APRS, AIS, POCSAG pagers, SSTV pictures, Meshtastic, NAVTEX,
+  radiofax and M17. FT8, FT4 and WSPR stations show on a world map and an azimuth map
+  around your locator. Two neural-network decoders (CW-DEEP and RTTY-DEEP) are in the
+  source code, but not in the released firmware.
 - **USB:** a log and command console, Kenwood TS-480 CAT control, USB audio (receiver
   audio and I/Q), and a live copy of the screen in a web browser, where you can also
   operate the radio.
 
 ![The main screen with FT8 decodes](images/main.png)
 
-*The main screen with FT8 decodes in the three text lines at the bottom. (Rendered by
-the firmware's own screen code in the PC test, with test data.)*
+*The main screen with FT8 decodes in the text lines at the bottom.*
+
+![The azimuth map with a station selected](images/wspr_azimuth_sel.png)
+
+*The azimuth map of WSPR stations heard, with one selected. (Both rendered by the
+firmware's own screen code in the PC test, with test data.)*
 
 ## Status
 
@@ -40,7 +42,7 @@ The firmware runs every day on the developer's radio. On this wiki:
 
 | Works on air | Host-tested only |
 |---|---|
-| Receiver, all modes; FT8/FT4; WSPR; APRS; AIS; SSTV; POCSAG; Meshtastic; WEFAX | CW, CW-DEEP, RTTY, RTTY-DEEP, radiosondes, Horus, NAVTEX, M17 |
+| Receiver, all modes; FT8/FT4; WSPR; APRS; AIS; SSTV; POCSAG; Meshtastic; WEFAX | CW, RTTY, radiosondes, Horus, NAVTEX, M17 |
 
 The repository's `docs/ROADMAP.md` has the full status.
 
@@ -48,8 +50,8 @@ The repository's `docs/ROADMAP.md` has the full status.
 
 - [[Installing]]: download the firmware, back up the stock firmware, flash over USB,
   and go back to stock.
-- [[Using the radio|Using-the-radio]]: the screen, knobs, menus, memories, clock and
-  locator.
+- [[Using the radio|Using-the-radio]]: the screen, knobs, screens and menus, memories,
+  clock and locator.
 - [[Decoders]]: how to use each decoder and what to expect.
 - [[USB connections|USB-connections]]: console, CAT, USB audio and the screen on a PC.
 - [[Building from source|Building-from-source]]: for developers.

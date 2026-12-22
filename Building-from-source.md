@@ -19,6 +19,7 @@ versions in `third_party/VERSIONS.txt`. Nothing else is downloaded during the bu
 
 ```bash
 make              # firmware: build/malahit.elf, .bin and .hex
+make NN=1         # the same, with the neural decoders CW-DEEP and RTTY-DEEP
 make test         # host tests: drivers against stock vectors, DSP, UI, every decoder
 make smoke        # boot the firmware in the Unicorn emulator, compare its set-up with stock
 make dfu          # ask the running firmware to restart in DFU mode
@@ -72,11 +73,13 @@ firmware/   a recent ready-built image and the install guide
   `docs/stock-1.10d-verified-findings.md`. Where older documents disagree with it, that
   document is correct.
 - **Memory:** decoders that need large buffers allocate them from the heap only while
-  they are selected (for example RTTY-DEEP 277 KB, CW-DEEP 286 KB). The console command
-  `status` shows heap use.
+  they are selected (for example FT8 328 KB, RTTY-DEEP 277 KB, CW-DEEP 286 KB). The
+  console command `status` shows heap use.
 - **Neural decoders:** CW-DEEP runs DeepCW's model with int8 weights; RTTY-DEEP is our
-  own model, trained with `tools/rtty_nn`. The console command `nnbench` times one run
-  of each network on the radio.
+  own model, trained with `tools/rtty_nn`. They are left out of the default build and
+  the released images (which are then 535 KB instead of 957 KB); `make NN=1` builds
+  them in. The host tests always test them. In an `NN=1` firmware, the console command
+  `nnbench` times one run of each network on the radio.
 
 ## Documentation in the repository
 

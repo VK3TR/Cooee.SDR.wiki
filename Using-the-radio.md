@@ -1,126 +1,197 @@
 # Using the radio
 
-Cooee SDR follows the stock Malahit manual for the screen, knobs and menus. This page
-gives a summary, and the places where Cooee SDR is different or adds something.
+Cooee SDR has its own screen layout. The six buttons for the screens are on the left,
+what the two knobs do is on the right, and the frequency, S-meter, spectrum and
+waterfall are in the middle.
 
-*Most screenshots on this page are rendered by the firmware's own screen code in the
-PC test (`host/test_ui`), with test data.*
+*The screenshots on this page are rendered by the firmware's own screen code in the PC
+test (`host/test_ui`), with test data.*
 
 ## The main screen
 
 ![Main screen](images/main.png)
 
-From the top:
-
-1. **Indicator row:** SQL, NB, NR, AGC, ANT, PRE, the mode, AGC gain, volume, the
-   filter (FLT) and the battery. Tap a box to switch it or step it. The mode box opens
-   SELECT MODE.
-2. **S-meter** with the SNR, and the **frequency**. Tap the S-meter for the HARD menu.
-   Tap the frequency for the keypad.
-3. **Info strip:** zoom, tuning step, the decoder (green with `*` while it is busy),
-   STEREO and the RDS station name on WFM, and the UTC clock (white).
-4. **Spectrum** with the frequency scale and a red marker at the dial frequency.
-5. **Waterfall.**
-6. **Decoder lines:** three lines of decoded text when a decoder is on. Tap them to
-   clear them.
-7. **Buttons:** HARD, AUDIO, VISUAL, NR (switches noise reduction), MODE and BAND.
+- **Left rail:** BAND, MODE, FILTER, DSP, DECODE and MENU. A tap opens that screen; a
+  second tap, or a press of either knob, goes back to the main screen. The open
+  screen's button is highlighted.
+- **Frequency** (orange MHz and kHz, white Hz). The digit of the tuning step is
+  underlined. Tap the frequency for the keypad.
+- **S-meter** with the level in dBm, a scale to S9+60, and the SNR. Tap it for
+  MENU > Radio.
+- **Chips** under the frequency: the mode, the filter, the AGC, then only what is on
+  (NR, NB, SQL, NOTCH, PRE, HI-Z, ATT). Tap the mode for MODE, the filter for FILTER,
+  the AGC to step it (off, fast, medium, slow, long). Tap any other chip to switch it
+  off.
+- **Info line:** the zoom and span, the decoder (green with `*` while it is busy),
+  STEREO and the RDS station name on WFM. With FT8, FT4 or WSPR, the switches for the
+  spot map are at the right (see [[Decoders]]).
+- **Spectrum** with the frequency scale and a marker at the dial frequency, then the
+  **waterfall**.
+- **Decoder lines:** decoded text, when a decoder is on. Tap them to clear them.
+- **Right rail:** the UTC clock, the battery, what each knob does now (TUNE with the
+  step, VOL with the volume) and what its push does, and the audio output (SPK, HP or
+  BOTH).
 
 Some decoders use the spectrum and waterfall area for a picture: SSTV, WEFAX, the
-QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR (see
-[[Decoders]]). With FT8, FT4 or WSPR, the spectrum and waterfall show the audio from
-0 to 3 kHz instead of the radio band; hold them for 0.8 s for the spot map.
+QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR. See
+[[Decoders]].
 
 ## Knobs and touch
 
 | Control | Action |
 |---|---|
-| Tuning knob | Tune by the step; fast turns tune ×10. In BAND: next or previous page. |
-| Volume knob | Volume. In a menu, with a tile selected: change that tile's value. |
+| Tuning knob | Tune by the step; fast turns tune ×10. On a screen, see the right rail: for example the row in MENU, or the page in BAND. |
+| Volume knob | Volume. On a screen, see the right rail: for example the value of the selected row in MENU. |
 | Tuning-knob button, short / long | Next tuning step / AM → USB → LSB. |
 | Volume-knob button, short / long | Output speaker → headphones → both / save the settings now. |
 | Both knob buttons held | Reset all settings to defaults (stock manual §6.1). |
-| Any knob button in a menu | Close the menu. |
-| Tap the FLT box (it turns yellow) | The knobs set the filter: tuning knob = low edge, volume knob = high edge. |
-| Tap the frequency | Keypad (below). |
-| Tap the output icon | Speaker → headphones → both. |
-| Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. *(Cooee SDR)* |
-| Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× (160 / 80 / 40 kHz span). *(Cooee SDR)* |
-| Tap the battery icon | The FLT box shows the battery voltage for 2 s. |
-| Hold the VISUAL button 0.8 s | Inverted colours on / off (black ↔ white). Kept when the radio is off. The PC screen mirror still shows normal colours. *(Cooee SDR)* |
+| Any knob button on a screen | Back to the main screen. |
+| Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. |
+| Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× (160 / 80 / 40 kHz span). |
+| Hold DSP 0.8 s | Noise reduction on / off. |
+| Hold MENU 0.8 s | Inverted colours on / off. Kept when the radio is off. The PC screen mirror still shows normal colours. |
+| Tap the battery | Its voltage for 2 s. |
+| Tap the output (SPK / HP / BOTH) | Speaker → headphones → both. |
 | Power button, short / hold 1.5 s | Display off and on / save the settings and power off. |
 | Volume-knob button held at power-on | USB DFU bootloader, for installing firmware (as stock). |
 
 Settings are saved to the FRAM 4 s after the last change, and at power-off. An orange
-dot under the output icon means unsaved changes; it flashes green when they are saved.
+dot under the output means unsaved changes; it flashes green when they are saved.
 
-## Keypad
+## BAND
 
-![Keypad](images/keypad.png)
+![BAND, amateur bands](images/band.png)
 
-Type the frequency with the digits and `.`, then press **MHz** or **kHz**. **CLR**
-clears, **<** deletes one digit, **X** closes the keypad. The keypad tunes exactly to
-what you type.
+Three tabs: **AMATEUR**, **BROADCAST** and **MEMORIES**. The tuning knob moves through
+the tabs and then the memory pages.
 
-## Menus
+- A tap on a band tunes to it and returns to the main screen. With a decoder on, an
+  amateur band button goes to that decoder's usual frequency in the band.
+- **MEMORIES:** 64 memories on 4 pages of 16. **Tap** a cell to recall it and return to
+  the main screen. **Hold** it to store the current frequency and mode. Pages 3 and 4
+  come set with the NAVTEX and radiofax frequencies (see [[Decoders]]). The console
+  command `mem` also sets memories.
 
-A tap on a tile selects it (green border). Then the volume knob changes its value.
-On-off tiles switch with a tap. Some list tiles also step with a tap (noted below).
+![BAND, memories](images/band_mem.png)
 
-### HARD
+## MODE
 
-![HARD menu](images/hard.png)
+![MODE](images/mode.png)
 
-EN1 / EN2 reverse (knob direction), Vbat control, SW antenna, PREAMP, ATT, RF GAIN,
-LNA/MIX1 and MIX/MIX2 gain reduction, F correct (frequency correction in Hz), USB
-audio (see [[USB connections|USB-connections]]), Haptic, Set Clock, Set Grid and HW Status.
+The demodulator (USB, LSB, AM, SAM, CW, NFM, WFM) and the tuning step. A tap on a mode
+chooses it and returns to the main screen. In AM, tap AM again to switch between AM and
+AM BC (broadcast filter). A tap on a step chooses it.
 
-- **RF GAIN**: the tuner's IF gain, 0 to 59 dB. One step past 59 is **AGC**: the radio
+## FILTER
+
+![FILTER](images/filter.png)
+
+The current mode's audio passband, drawn on a frequency axis: the low edge in teal,
+the high edge in amber. The tuning knob moves the low edge and the volume knob the
+high edge, 50 Hz a step (500 Hz in WFM). A tap on the axis moves the nearer edge
+there. The presets under it set a common width for the mode.
+
+## DSP
+
+![DSP](images/dsp.png)
+
+Categories on the left, their settings on the right:
+
+- **AGC:** AGC mode (off, fast, medium, slow, long), AGC limit, AGC max gain.
+- **Noise:** noise reduction and its level, noise blanker, its threshold and its
+  configuration (1–4).
+- **Squelch:** squelch, its threshold, adaptive squelch.
+- **Tone:** manual notch and its frequency, EQ presets, WFM stereo.
+
+Tap a category, then a row. A tap on a switch or a choice changes it. A tap on a
+number selects it for the volume knob. The tuning knob moves the selection.
+
+## DECODE
+
+![DECODE](images/decoders.png)
+
+One button per decoder. A tap chooses it and returns to the main screen. **SONDE >**
+opens the radiosonde types and HORUS. See [[Decoders]].
+
+## MENU
+
+![MENU, Radio](images/menu.png)
+
+Works as DSP does.
+
+- **Radio:** antenna (50 Ohm or Hi-Z), preamp, attenuator, RF gain, LNA gain
+  reduction, mixer gain reduction, frequency correction (Hz).
+- **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
+  inverted colours.
+- **Spectrum:** averaging, range, colours, panorama share (spectrum against
+  waterfall), waterfall delay and gain, DC reject.
+- **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
+  and reverse (see [Decoders: RTTY](Decoders#rtty)), My locator.
+- **System:** Set clock, knob 1 and knob 2 reverse, battery type, USB audio (see
+  [[USB connections|USB-connections]]), haptic feedback, HW status.
+- **Credits:** who made what. The tuning knob scrolls it.
+
+Notes on some settings:
+
+- **RF gain:** the tuner's IF gain, 0 to 59 dB. One step past 59 is **AGC**: the radio
   sets the gain itself. On a quiet band it rises 3 dB a second up to 59; when a strong
   signal anywhere in the receiver's 160 kHz window would overload it, the gain drops at
   once. After bursts (data, pagers) it waits before rising again, so the next burst does
   not overload it. The S-meter and the scope allow for the gain, so their readings do
-  not jump. HW Status shows the gain in use (Tuner line).
-- **LNA/MIX1 GR** (a tap steps it): Disable, Enable or **Auto**. Auto turns the tuner's
-  LNA gain reduction on between 1.8 and 4.5 MHz (160 and 80 m) only. Without the
-  optional HF board's band filters, strong medium-wave broadcast stations reach the
-  tuner and, at night, mix into false AM "stations" on 80 m. The gain reduction removes
-  them. At night on 80 m the band's own noise is usually far stronger than the radio's,
-  so little sensitivity is lost. A medium-wave reject filter in the antenna lead is the
-  alternative that keeps full gain.
-- **Haptic** (a tap steps it): feedback for each button tap: Off, Audio (a click),
-  Flash (the screen inverts for about 60 ms) or Both.
-- The attenuator, LF preselector and SW antenna select need the optional HF board
-  ("SDR Front End", antenna socket on the board). The firmware powers the board and
-  drives its relay like stock: SW antenna Hi-Z applies only at or below 50 MHz, above
-  that the relay is always on 50 Ohm. Reception with the board is confirmed by a tester;
-  the attenuator, preselector and Hi-Z path are not checked yet.
+  not jump. HW status shows the gain in use (Tuner line).
+- **LNA gain red.:** Off, On or **Auto**. Auto turns the tuner's LNA gain reduction on
+  between 1.8 and 4.5 MHz (160 and 80 m) only. Without the optional HF board's band
+  filters, strong medium-wave broadcast stations reach the tuner and, at night, mix
+  into false AM "stations" on 80 m. The gain reduction removes them. At night on 80 m
+  the band's own noise is usually far stronger than the radio's, so little sensitivity
+  is lost. A medium-wave reject filter in the antenna lead is the alternative that
+  keeps full gain.
+- **Attenuator, antenna:** these need the optional HF board ("SDR Front End", antenna
+  socket on the board). The firmware powers the board and drives its relay like stock:
+  Hi-Z applies only at or below 50 MHz; above that the relay is always on 50 Ohm.
+  Reception with the board is confirmed by a tester; the attenuator, preselector and
+  Hi-Z path are not checked yet.
+- **Font:** **Default** (DejaVu Sans Mono) or **Cooee** (Cooee Mono Regular and Bold,
+  and Cooee Display Black on the splash screen). Each Cooee character fills the same
+  space as the Default one, so every screen keeps its layout.
+- **Colours:** the waterfall palette: Inferno, Turbo, Rainbow, Magma or Okabe-Ito (for
+  colour-blind users).
+- **DC reject** (on by default) removes the spike at the centre of the scope at 1×
+  zoom. The spike is the tuner's own low-frequency noise around its LO, which sits
+  12 kHz below the tuned frequency (at 2× and 4× it is 12 kHz left of centre). The
+  scope learns its shape over a couple of seconds and flattens it; a real signal there
+  still shows. Only the scope and waterfall change: what you hear is unaffected.
+- **Haptic:** feedback for each tap: Off, Audio (a click), Flash (the screen inverts
+  for about 60 ms) or Both.
+- **Battery:** the setting is stored but has no effect yet.
 
-### Set Clock
+### Set clock
 
-![Set Clock](images/clock.png)
+![Set clock](images/clock.png)
 
-Sets the UTC time by hand. Tap the arrows above and below the hours, minutes and
-seconds, or tap a field (green) and turn the volume knob. **Set** sets the clock;
-**Back** leaves it unchanged. The real-time clock keeps the time across power-off.
+MENU > System > Set clock sets the UTC time by hand. Tap the arrows above and below
+the hours, minutes and seconds, or tap a field and turn the volume knob (the tuning
+knob moves between fields). **Set** sets the clock; **Back** leaves it unchanged. The
+real-time clock keeps the time across power-off.
 
 FT8, FT4 and WSPR need the time within about 1 s. After you set it, FT8 decodes keep
-it correct (the clock turns green).
+it correct.
 
-### Set Grid
+### My locator
 
-![Set Grid](images/grid.png)
+![My locator](images/grid.png)
 
-Sets your home Maidenhead locator, six characters: two letters A–R, two digits, and
-two letters a–x. Tap the arrows above and below each character (they wrap), or tap a
-character and turn the volume knob. The centre of the locator square shows below.
-**Set** saves it; **Back** leaves it unchanged. The tile in HARD shows the locator.
+MENU > Decoders > My locator sets your home Maidenhead locator, six characters: two
+letters A–R, two digits, and two letters a–x. Tap the arrows above and below each
+character (they wrap), or tap a character and turn the volume knob. The centre of the
+locator square shows below. **Set** saves it; **Back** leaves it unchanged.
 
-The balloon, APRS, AIS and Meshtastic decoders use it to show the distance and bearing
-to each station. The console command `qth` does the same.
+The spot map, and the balloon, APRS, AIS and Meshtastic decoders, use it to show the
+distance and bearing to each station. The console command `qth` does the same.
 
-### HW Status
+### HW status
 
-![HW Status](images/hw-status.png)
+![HW status](images/hw_status.png)
 
 The radio's main hardware on the left, and how it is being used on the right, updated
 every second:
@@ -133,73 +204,19 @@ every second:
 | Display and touch controller | I/Q sample rate and blocks per second (78 when all is well) |
 | Reference oscillator: the 22 MHz TCXO, or the internal fallback if it failed | Audio underruns, battery, USB audio state, time since power-on |
 
-Tap anywhere on it to go back to HARD.
+Tap anywhere on it to go back to MENU.
 
-### AUDIO
+## Keypad
 
-![AUDIO menu](images/audio.png)
+![Keypad](images/keypad.png)
 
-Noise blanker (on, threshold, configuration 1–4), AGC mode (off, fast, medium, slow,
-long), AGC limit and gain, EQ presets, WFM stereo, the noise reduction threshold (NR
-itself is the **NR** button), squelch and its threshold, adaptive squelch, and a manual
-notch with its frequency.
-
-**Filter BW** shows the current mode's audio filter and opens FILTER BANDWIDTH: the low
-and high edges, with an arrow above and below each to move it 50 Hz. The knobs work as
-they do after a tap on the FLT box: the tuning knob moves the low edge, the volume knob
-the high edge. **Back** returns to AUDIO.
-
-![FILTER BANDWIDTH](images/filter.png)
-
-### VISUAL
-
-![VISUAL menu](images/visual.png)
-
-Backlight brightness (minimum and maximum), dimming and sleep times, LCD sleep, FFT
-averaging and scale, **FFT color** (a tap steps through Rainbow, Turbo, Inferno, Magma
-and Okabe-Ito, a palette for colour-blind users), the split between spectrum and
-waterfall, and the waterfall speed and gain.
-
-**Font** (a tap toggles) chooses the lettering for the whole screen: **Default** (DejaVu
-Sans Mono) or **Cooee** (Cooee Mono Regular and Bold, and Cooee Display Black on the
-splash screen). Each Cooee character fills the same space as the Default one, so every
-screen keeps its layout.
-
-![The Cooee font](images/font_cooee.png)
-
-**DC reject** (on by default) removes the spike at the centre of the scope at 1× zoom.
-The spike is the tuner's own low-frequency noise around its LO, which sits 12 kHz
-below the tuned frequency (at 2× and 4× it is 12 kHz left of centre). The scope
-learns its shape over a couple of seconds and flattens it; a real signal there still
-shows. Only the scope and waterfall change: what you hear is unaffected. Set it to
-Disable to see the raw spectrum.
-
-### MODE
-
-![SELECT MODE](images/mode.png)
-
-The demodulator (USB, LSB, AM, NFM, WFM, CW, SAM), the **Decoder** tile, **Min SNR**
-(hides weaker FT8, FT4 and WSPR decodes), and the RTTY settings. A tap on a demodulator
-chooses it and returns to the main screen. In AM, tap AM again to switch between AM and
-AM BC (broadcast filter).
-
-- The **Decoder** tile opens the decoder choice. See [[Decoders]].
-- **RTTY baud, RTTY shift, RTTY reverse** (a tap steps each one): fixed values or
-  **Auto**. See [Decoders: RTTY](Decoders#rtty-and-rtty-deep).
-
-### BAND
-
-![BAND memories](images/band.png)
-
-50 memory channels on 5 pages; the tuning knob changes the page. **Tap** a cell to
-recall it and return to the main screen, **hold** it to store the current frequency and mode. Pages 4 and 5 come set
-with the NAVTEX and radiofax frequencies (see [[Decoders]]). The console command `mem`
-also sets memories.
+Tap the frequency to open it. Type the frequency with the digits and `.`, then press
+**MHz** or **kHz**. **CLR** clears, **<** deletes one digit, **X** closes the keypad.
+The keypad tunes exactly to what you type.
 
 ## Power, battery and reliability
 
-- The battery percentage shows at the top right; tap it to see the voltage. The HARD
-  menu's Vbat control setting is stored but has no effect yet.
+- The battery percentage shows at the top right; tap it to see the voltage.
 - **If the radio crashes or hangs**, it restarts by itself (a watchdog acts after about
   8 s). The next start has the decoder off, and the console's `status` command shows
   why it restarted. Please report that line.

@@ -137,7 +137,7 @@ picocom /dev/serial/by-id/usb-Cooee_SDR_*-if00
 Type `ver`: it shows the version you installed. Type `help` for all commands.
 
 Then set the clock once (needed for FT8, FT4 and WSPR). From a copy of the repository:
-`make settime`. Or set it on the radio with **HARD > Set Clock** (see
+`make settime`. Or set it on the radio with **MENU > System > Set clock** (see
 [[Using the radio|Using-the-radio]]).
 
 **If the screen stays dark** or the radio does not start, put it in DFU mode again

@@ -8,18 +8,17 @@ rendered by the firmware's own screen code in the PC test, with test data.*
 
 ## Choosing a decoder
 
-Open **MODE** and tap the **Decoder** tile. The SELECT DECODER screen has one button
-per decoder, and **None**. Tap one: it becomes the decoder and you return to the main screen. On
-this screen the volume knob also steps through them.
+Tap **DECODE** on the left rail. The screen has one button per decoder, and **Off**.
+Tap one: it becomes the decoder and you return to the main screen. On this screen the
+volume knob also steps through them.
 
-![SELECT DECODER](images/decoders.png)
+![DECODE](images/decoders.png)
 
-- **SONDE** opens a second screen to choose the balloon type (below).
-- **CW and RTTY each have a neural variant.** Tap CW while CW is already the decoder
-  to switch between CW and CW-DEEP; the same for RTTY and RTTY-DEEP. The button and the
-  Decoder tile show which one is on.
-
-![CW-DEEP chosen](images/decoders_cwdeep.png)
+- **SONDE >** opens a second screen to choose the balloon type (below).
+- The neural decoders CW-DEEP and RTTY-DEEP are not in the released firmware. They
+  are in the source code, and a firmware built with `make NN=1` has them: tap CW
+  while CW is already the decoder to switch between CW and CW-DEEP, and the same for
+  RTTY and RTTY-DEEP.
 
 **Choosing a decoder tunes the radio** to its usual frequency and mode (not at
 power-on):
@@ -35,8 +34,8 @@ The console logs `decoder preset: <Hz> <mode>, <band>`. The list is in
 `app/band_plan.c`. Typed frequencies and tuning are never moved.
 
 **Your location:** the balloon, APRS, AIS and Meshtastic decoders show the distance and
-bearing to each station. Set your locator with **HARD > Set Grid** or the console
-command `qth`.
+bearing to each station. Set your locator with **MENU > Decoders > My locator** or the
+console command `qth`.
 
 ## Summary
 
@@ -45,9 +44,7 @@ command `qth`.
 | FT8 / FT4 | Weak-signal digital modes | On air |
 | WSPR | WSPR-2 beacons | On air |
 | CW | Morse code | Host-tested |
-| CW-DEEP | Morse code, neural model | Host-tested |
 | RTTY | Baudot radioteletype | Host-tested |
-| RTTY-DEEP | Amateur RTTY, neural model | Host-tested |
 | SONDE | Weather-balloon radiosondes: RS41, iMet-4, SRS-C50 | Host-tested; iMet-4 and C50 also on recordings |
 | HORUS | Amateur high-altitude balloons | Host-tested |
 | APRS | Packet positions and messages, 145.175 MHz | On air |
@@ -67,11 +64,11 @@ Choose FT8 or FT4; the radio tunes the band's FT8 or FT4 frequency in USB. Each 
 shows the time, SNR, time offset, audio frequency and the message, for example
 `123015 -12 +0.2 1234 ~ CQ K1ABC FN42`.
 
-- **Set the clock first:** HARD > Set Clock, or `make settime` from the repository.
-  After that, FT8 decodes keep the clock right (it turns green).
+- **Set the clock first:** MENU > System > Set clock, or `make settime` from the
+  repository. After that, FT8 decodes keep the clock right.
 - Set your call sign with the console command `mycall`: the decoder then also tries
   harder for messages that contain your call.
-- **Min SNR** in MODE hides weaker decodes.
+- **Min SNR** in MENU > Decoders hides weaker decodes.
 - The scope and the spot map: see [Audio scope and spot map](#audio-scope-and-spot-map).
 
 ## WSPR
@@ -84,28 +81,29 @@ choosing WSPR does this). Decodes appear after each even minute, about 114 s int
 
 ## Audio scope and spot map
 
-FT8, FT4 and WSPR share two views in the place of the spectrum and waterfall.
-Choosing one of them starts on the audio scope.
+FT8, FT4 and WSPR have three views: the audio scope, the world map and the azimuth
+map. Choosing one of these decoders starts on the audio scope. The info line names the
+other two views at its right (for example `MAP / AZIMUTH`): tap one to show it.
 
 **Audio scope.** The spectrum and waterfall show the audio from 0 to 3 kHz, as the
 WSJT-X wide graph does: 0 Hz at the left, a label every 500 Hz, 6.25 Hz (one FT8 tone
 spacing) per pixel. The receive filter is shaded. The picture is relative: the noise
-sits near the bottom of the scale whatever the AGC does, and VISUAL > FFT scale, WTF
-gain, WTF delay and FFT color apply. A tap does not tune in this view. The decoder
+sits near the bottom of the scale whatever the AGC does, and the range, colours and
+waterfall settings in MENU > Spectrum apply. A tap does not tune in this view. The decoder
 lines show under the waterfall.
 
-**Spot map.** Hold the scope or waterfall for 0.8 s: a world map takes the place of
-the scope, the waterfall and the decoder lines (the decodes still go to the USB
-console). Hold the map for 0.8 s to go back to the scope.
+**World map.** Tap **MAP**, or hold the scope or waterfall for 0.8 s: a world map takes
+the place of the scope, the waterfall and the decoder lines (the decodes still go to
+the USB console). Tap **SCOPE**, or hold the map for 0.8 s, to go back to the scope.
 
 ![Spot map, world view](images/wspr_map.png)
 
 - The map is centred on the Pacific, from 60° S to 80° N. Grid lines and labels
   show the 2-character Maidenhead fields (20° × 10°).
-- The red square is your locator: set it in HARD > Set Grid (or the console command
-  `qth`). Without it, the map has no paths.
-- Each station heard with a locator in the last hour is a cyan dot at its locator,
-  with an orange great-circle line to you. One dot per call sign, at most 64.
+- The orange square is your locator: set it in MENU > Decoders > My locator (or the
+  console command `qth`). Without it, the map has no paths.
+- Each station heard with a locator in the last hour is a dot at its locator, with a
+  great-circle line to you. One dot per call sign; the newest 64 are drawn.
   - WSPR: every decode with a locator (types 1 and 3).
   - FT8 and FT4: the sender of a message that ends in a locator (`CQ K1ABC FN42`,
     `K1ABC W9XYZ EN52`). `RR73` is a sign-off, not a square. Other messages keep a
@@ -117,30 +115,47 @@ console). Hold the map for 0.8 s to go back to the scope.
 
 ![Spot map zoomed into the field QF](images/wspr_zoom.png)
 
-*Both rendered by the host test with made-up spots. Land: Natural Earth 1:110m
-(public domain); coarse when zoomed.*
+**Azimuth map.** Tap **AZIMUTH**: a map centred on your locator, with north up. Each
+station is at its true bearing from you, and its distance from the centre is its
+distance from you (an azimuthal equidistant map). The rings are every 5000 km; the
+edge of the disc is the far side of the Earth, 20,000 km away. The beam lines from the
+centre are straight, so you can read the bearing to point an antenna.
 
-## CW and CW-DEEP
+![Azimuth map with a station selected](images/wspr_azimuth_sel.png)
+
+- The title line shows the decoder and the frequency (tap it for the keypad), and
+  **SCOPE / MAP** to change the view.
+- **Tap a station** to select it. The panel at the right shows its call sign, locator,
+  SNR, distance, bearing and when it was last heard. Tap away from the stations to
+  clear the selection.
+- Under it: the number of stations heard in the last hour, and your locator. Without
+  a locator, the map asks you to set one.
+- Hold the map for 0.8 s to go back to the scope.
+
+*The map pictures are rendered by the host test with made-up spots. Land: Natural
+Earth 1:110m (public domain); coarse when zoomed.*
+
+## CW
 
 **CW** decodes Morse with automatic speed. In CW mode it listens at the centre of the
 filter passband; in USB or LSB it finds the tone by itself (the strongest steady tone
 between 300 and 1200 Hz, so a carrier in the passband can capture it).
 
-**CW-DEEP** uses the neural model of [DeepCW](https://github.com/e04/web-deep-cw-decoder)
-(MIT licence), run on the radio. It finds the tone (200–1500 Hz), then prints a word at
-a time, about 2 s behind the signal. The Decoder label shows `CW-DEEP *` while it
-tracks a tone. On the PC it copies without errors down to −8 dB SNR in 2500 Hz, and
-with about 1 % errors at −12 dB.
+**CW-DEEP** (only in a firmware built with `make NN=1`) uses the neural model of
+[DeepCW](https://github.com/e04/web-deep-cw-decoder) (MIT licence), run on the radio. It
+finds the tone (200–1500 Hz), then prints a word at a time, about 2 s behind the
+signal. The decoder label shows `CW-DEEP *` while it tracks a tone. On the PC it copies
+without errors down to −8 dB SNR in 2500 Hz, and with about 1 % errors at −12 dB.
 
-## RTTY and RTTY-DEEP
+## RTTY
 
-![RTTY settings on Auto](images/mode_rtty_auto.png)
+![RTTY settings on Auto](images/menu_decoders.png)
 
-**RTTY** decodes Baudot RTTY. Three tiles in MODE set it up; a tap steps each one:
+**RTTY** decodes Baudot RTTY. Three rows in MENU > Decoders set it up:
 
 - **RTTY baud:** 45.45, 50, 75 or **Auto**.
 - **RTTY shift:** 85, 170, 425, 450, 850 Hz or **Auto**.
-- **RTTY reverse:** Disable, Enable or **Auto**.
+- **RTTY reverse:** Off, On or **Auto**.
 
 **With Auto** (the default for a new install), the decoder finds the signal by itself:
 
@@ -162,7 +177,7 @@ a 170 Hz shift can show as 200 Hz; it still decodes correctly.
 **With fixed values**, the tones must be at 2125 and 2295 Hz (centre 2210 Hz, as LSB
 reception of amateur RTTY gives); on USB the polarity is inverted automatically.
 
-**RTTY-DEEP** uses our own small neural model, trained on simulated noise, fading and
+**RTTY-DEEP** (only in a firmware built with `make NN=1`) uses our own small neural model, trained on simulated noise, fading and
 interference. It knows only amateur RTTY, 45.45 Bd with 170 Hz shift, and prints a few
 characters at a time, 2–6 s behind. With Auto, it runs when the signal turns out to be
 45.45 Bd / 170 Hz, on the tones and polarity found; for anything else, classic RTTY
@@ -172,11 +187,9 @@ signal.
 
 ## SONDE: weather-balloon radiosondes
 
-Tap **SONDE** on the decoder screen to choose the type:
+Tap **SONDE >** on the decoder screen to choose the type:
 
-![SELECT RADIOSONDE (radio)](images/radio-sondes.png)
-
-*SELECT RADIOSONDE on the radio.*
+![The radiosonde types](images/sondes.png)
 
 | Type | Signal | Shows |
 |---|---|---|
@@ -203,7 +216,7 @@ The QR code holds `geo:latitude,longitude`. The iPhone camera may show only the 
 
 ## HORUS: amateur balloons
 
-On the SONDE screen. Decodes Horus Binary v1 and v2 (4FSK) and UKHAS RTTY
+On the SONDE > screen. Decodes Horus Binary v1 and v2 (4FSK) and UKHAS RTTY
 (`$$CALL,...*CRC`), detected automatically. Use USB with the dial about 1.5 kHz below
 the payload frequency (for example 434.1985 MHz for 434.200 MHz). It shows the same QR
 code as SONDE.
@@ -246,7 +259,7 @@ less sensitive than a full Meshtastic receiver.
 ## NAVTEX
 
 Marine safety messages (SITOR-B, 100 Bd). Use USB with the dial **1 kHz below** the
-published frequency. BAND page 4 has the frequencies set this way: NAVTEX 490, 518 and
+published frequency. BAND memory page 3 has the frequencies set this way: NAVTEX 490, 518 and
 4209.5 kHz, and the HF maritime safety broadcasts 4210, 6314, 8416.5, 12579, 16806.5,
 19680.5 and 22376 kHz.
 
@@ -257,7 +270,7 @@ NAVTEX station, so 518 kHz needs DX conditions; the HF frequencies carry more.
 ## WEFAX: weather fax
 
 HF radiofax at 120 lines per minute. Use USB with the dial **1.9 kHz below** the
-published frequency. BAND page 5 has the Bureau of Meteorology stations set this way:
+published frequency. BAND memory page 4 has the Bureau of Meteorology stations set this way:
 VMC Charleville 2628, 5100, 11030, 13920 and 20469 kHz, and VMW Wiluna 5755, 7535,
 10555, 15615 and 18060 kHz. These come from NOAA's worldwide radiofax schedule
 (Australian entries dated 2020); check them against the Bureau's current schedule.
@@ -280,9 +293,9 @@ label shows `M17 *` while a transmission comes in.
 |---|---|
 | `dec off\|cw\|rtty\|ft8\|ft4\|wspr\|sonde\|horus\|aprs\|ais\|pocsag\|sstv\|mesh\|navtex\|wefax\|m17` | Choose the decoder |
 | `dec rs41\|imet\|c50` | SONDE with that type |
-| `dec cwdeep\|rttydeep` | The neural variants |
+| `dec cwdeep\|rttydeep` | The neural variants (only in a firmware built with `make NN=1`) |
 | `mycall CALL` | Your call sign (FT8/FT4) |
 | `qth LOCATOR` | Your locator (distance and bearing) |
-| `mem N HZ MODE`, `mem N off` | Set or clear BAND memory N (1–50) |
+| `mem N HZ MODE`, `mem N off` | Set or clear BAND memory N (1–64) |
 
 See [[USB connections|USB-connections]] for the console.

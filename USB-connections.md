@@ -63,7 +63,7 @@ Example: `FA00014074000;` tunes 14.074 MHz; `MD2;` sets USB.
 
 ## USB audio
 
-Turn on **USB audio** in the HARD menu. It takes effect at the next power-on. Or type
+Turn on **USB audio** in MENU > System. It takes effect at the next power-on. Or type
 `usbaudio` on the console for one boot only.
 
 Two capture devices then appear on the computer:
@@ -126,7 +126,7 @@ The browser remembers the port, so the page reconnects by itself next time.
 
 **Listen** plays the radio's audio on the computer.
 
-1. Turn on **USB audio** in the radio's HARD menu first, and power the radio off and
+1. Turn on **USB audio** in the radio's MENU > System first, and power the radio off and
    on.
 2. Press Listen, and allow the microphone when the browser asks: that is how a web page
    gets an audio input.
