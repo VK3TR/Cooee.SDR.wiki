@@ -19,7 +19,7 @@ test (`host/test_ui`), with test data.*
 - **S-meter** with the level in dBm, a scale to S9+60, and the SNR. Tap it for
   MENU > Radio.
 - **Chips** under the frequency: the mode, the filter, the AGC, then only what is on
-  (NR, NB, SQL, NOTCH, PRE, HI-Z, ATT). Tap the mode for MODE, the filter for FILTER,
+  (NR, or NR N for neural NR, NB, SQL, NOTCH, PRE, HI-Z, ATT). Tap the mode for MODE, the filter for FILTER,
   the AGC to step it (off, fast, medium, slow, long). Tap any other chip to switch it
   off.
 - **Info line:** the zoom and span, the decoder (green with `*` while it is busy),
@@ -98,13 +98,33 @@ there. The presets under it set a common width for the mode.
 Categories on the left, their settings on the right:
 
 - **AGC:** AGC mode (off, fast, medium, slow, long), AGC limit, AGC max gain.
-- **Noise:** noise reduction and its level, noise blanker, its threshold and its
-  configuration (1–4).
+- **Noise:** noise reduction, its type (Spectral or Neural) and its level, noise
+  blanker, its threshold and its configuration (1–4).
 - **Squelch:** squelch, its threshold, adaptive squelch.
 - **Tone:** manual notch and its frequency, EQ presets, WFM stereo.
 
 Tap a category, then a row. A tap on a switch or a choice changes it. A tap on a
 number selects it for the volume knob. The tuning knob moves the selection.
+
+### Neural noise reduction
+
+![Noise reduction set to Neural](images/dsp-noise-neural.png)
+
+Set **NR type** to **Neural** to use HamNoise, a small neural network (MIT licence, by
+e04). The chip then shows **NR N**. The radio picks the model from the filter width:
+
+- 1 kHz or less: the CW model.
+- More than 1 kHz: the voice model.
+
+**NR level** sets how much of the processed audio you hear. The rest is the original
+audio. Level 1 gives 30 % processed audio, level 5 (the default) 61 %, and level 10
+100 %.
+
+Neural NR removes all audio above 4.2 kHz and makes WFM stereo mono. Use it for SSB,
+CW and NFM voice. For AM and FM broadcasts, use Spectral.
+
+Neural NR adds 35 ms of delay and approximately 4 % DSP load (MENU > System > HW
+status).
 
 ## DECODE
 
