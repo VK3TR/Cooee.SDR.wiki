@@ -92,7 +92,8 @@ take screenshots and listen to the radio.
 
 ![The screen mirror page in Chrome](images/mirror-page.png)
 
-*The page in Chrome, showing the radio's main screen.*
+*The page in Chrome, showing the radio's main screen (a frame captured from the radio,
+on a quiet 2 m channel).*
 
 The page is one self-contained file. Nothing needs to be installed and no server is
 needed. It needs **Chrome or Edge** on a desktop computer (it uses Web Serial, which
