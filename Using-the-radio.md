@@ -142,7 +142,7 @@ Works as DSP does.
 - **Radio:** antenna (50 Ohm or Hi-Z), preamp, attenuator, RF gain, LNA gain
   reduction, mixer gain reduction, frequency correction (Hz).
 - **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
-  inverted colours.
+  inverted colours, touch calibration (see [Touch calibration](#touch-calibration)).
 - **Spectrum:** averaging, range, colours, panorama share (spectrum against
   waterfall), waterfall delay and gain, DC reject.
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
@@ -184,6 +184,28 @@ Notes on some settings:
 - **Haptic:** feedback for each tap: Off, Audio (a click), Flash (the screen inverts
   for about 60 ms) or Both.
 - **Battery:** the setting is stored but has no effect yet.
+
+### Touch calibration
+
+![Touch calibration](images/touch-cal.png)
+
+MENU > Display > Touch calibration corrects a touch panel that does not line up with
+the screen: for example, the tiles on the left respond only at their left edge, or a
+button only at its top edge. Most panels do not need it.
+
+1. Tap the centre of the bright cross with the pad of a fingertip, as you would press a
+   button. Do this for each of the four crosses.
+2. The radio calculates a scale and a shift for each axis. If one cross is far from the
+   line of the others (a cross missed), an orange line asks for the four crosses again.
+3. The check screen shows the correction (for example `x 1.012 -9  y 0.987 +14`). Tap
+   anywhere: an orange cross shows where the radio places the touch. It must be under
+   your fingertip.
+
+![Touch check](images/touch-check.png)
+
+**Done** saves the correction. **Retry** goes back to the crosses. **Reset** removes
+the correction (1.000 +0 on both axes). Turn or press a knob to cancel: the earlier
+correction stays.
 
 ### Set clock
 
