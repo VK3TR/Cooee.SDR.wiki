@@ -17,8 +17,7 @@ and the decoders. It has no activation or licence mechanism. The licence is GPL 
 - **Decoders on the radio:** FT8, FT4, WSPR, CW, RTTY, weather-balloon radiosondes,
   Horus balloons, APRS, AIS, POCSAG pagers, SSTV pictures, Meshtastic, NAVTEX,
   radiofax and M17. FT8, FT4 and WSPR stations show on a world map and an azimuth map
-  around your locator. Two neural-network decoders (CW-DEEP and RTTY-DEEP) are in the
-  source code, but not in the released firmware.
+  around your locator.
 - **USB:** a log and command console, Kenwood TS-480 CAT control, USB audio (receiver
   audio and I/Q), and a live copy of the screen in a web browser, where you can also
   operate the radio.

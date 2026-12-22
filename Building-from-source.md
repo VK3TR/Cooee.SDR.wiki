@@ -19,7 +19,6 @@ versions in `third_party/VERSIONS.txt`. Nothing else is downloaded during the bu
 
 ```bash
 make              # firmware: build/malahit.elf, .bin and .hex
-make NN=1         # the same, with the neural decoders CW-DEEP and RTTY-DEEP
 make test         # host tests: drivers against stock vectors, DSP, UI, every decoder
 make smoke        # boot the firmware in the Unicorn emulator, compare its set-up with stock
 make dfu          # ask the running firmware to restart in DFU mode
@@ -56,8 +55,7 @@ ui/         graphics, fonts, spectrum/waterfall, screens and menus, console, scr
 decoders/   all decoders, time sync, geometry
 host/       PC tests (make test)
 web/        the screen-mirror page (index.html) and its protocol test
-tools/      filter design, font generation, Unicorn smoke test, rtty_nn (RTTY-DEEP training)
-models/     our own neural model weights (rttynn.bin: RTTY-DEEP)
+tools/      filter design, font generation, Unicorn smoke test
 third_party/  pinned copies of ft8_lib, TinyUSB, CMSIS
 docs/       roadmap, bench bring-up guide, verified stock findings, decoder notes
 firmware/   a recent ready-built image and the install guide
@@ -73,13 +71,8 @@ firmware/   a recent ready-built image and the install guide
   `docs/stock-1.10d-verified-findings.md`. Where older documents disagree with it, that
   document is correct.
 - **Memory:** decoders that need large buffers allocate them from the heap only while
-  they are selected (for example FT8 328 KB, RTTY-DEEP 277 KB, CW-DEEP 286 KB). The
-  console command `status` shows heap use.
-- **Neural decoders:** CW-DEEP runs DeepCW's model with int8 weights; RTTY-DEEP is our
-  own model, trained with `tools/rtty_nn`. They are left out of the default build and
-  the released images (which are then 535 KB instead of 957 KB); `make NN=1` builds
-  them in. The host tests always test them. In an `NN=1` firmware, the console command
-  `nnbench` times one run of each network on the radio.
+  they are selected (for example FT8 328 KB). The console command `status` shows heap
+  use.
 
 ## Documentation in the repository
 
@@ -94,5 +87,4 @@ firmware/   a recent ready-built image and the install guide
 ## Licence
 
 GPL v3. Third-party code: ft8_lib (MIT), TinyUSB (MIT), CMSIS (Apache-2.0). The Horus
-decoder is ported from horusdemodlib (LGPL-2.1), the WSPR decoder from wsprd (GPL), and
-CW-DEEP uses DeepCW's model (MIT).
+decoder is ported from horusdemodlib (LGPL-2.1), and the WSPR decoder from wsprd (GPL).

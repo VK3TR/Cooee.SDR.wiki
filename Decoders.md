@@ -15,10 +15,6 @@ volume knob also steps through them.
 ![DECODE](images/decoders.png)
 
 - **SONDE >** opens a second screen to choose the balloon type (below).
-- The neural decoders CW-DEEP and RTTY-DEEP are not in the released firmware. They
-  are in the source code, and a firmware built with `make NN=1` has them: tap CW
-  while CW is already the decoder to switch between CW and CW-DEEP, and the same for
-  RTTY and RTTY-DEEP.
 
 **Choosing a decoder tunes the radio** to its usual frequency and mode (not at
 power-on):
@@ -141,12 +137,6 @@ Earth 1:110m (public domain); coarse when zoomed.*
 filter passband; in USB or LSB it finds the tone by itself (the strongest steady tone
 between 300 and 1200 Hz, so a carrier in the passband can capture it).
 
-**CW-DEEP** (only in a firmware built with `make NN=1`) uses the neural model of
-[DeepCW](https://github.com/e04/web-deep-cw-decoder) (MIT licence), run on the radio. It
-finds the tone (200–1500 Hz), then prints a word at a time, about 2 s behind the
-signal. The decoder label shows `CW-DEEP *` while it tracks a tone. On the PC it copies
-without errors down to −8 dB SNR in 2500 Hz, and with about 1 % errors at −12 dB.
-
 ## RTTY
 
 ![RTTY settings on Auto](images/menu_decoders.png)
@@ -176,14 +166,6 @@ a 170 Hz shift can show as 200 Hz; it still decodes correctly.
 
 **With fixed values**, the tones must be at 2125 and 2295 Hz (centre 2210 Hz, as LSB
 reception of amateur RTTY gives); on USB the polarity is inverted automatically.
-
-**RTTY-DEEP** (only in a firmware built with `make NN=1`) uses our own small neural model, trained on simulated noise, fading and
-interference. It knows only amateur RTTY, 45.45 Bd with 170 Hz shift, and prints a few
-characters at a time, 2–6 s behind. With Auto, it runs when the signal turns out to be
-45.45 Bd / 170 Hz, on the tones and polarity found; for anything else, classic RTTY
-copies it. On the PC it reaches 10 % errors at −10.5 dB SNR (2500 Hz), against −7 dB
-for classic RTTY, and does much better in fading. It has not yet copied a real RTTY
-signal.
 
 ## SONDE: weather-balloon radiosondes
 
@@ -293,7 +275,6 @@ label shows `M17 *` while a transmission comes in.
 |---|---|
 | `dec off\|cw\|rtty\|ft8\|ft4\|wspr\|sonde\|horus\|aprs\|ais\|pocsag\|sstv\|mesh\|navtex\|wefax\|m17` | Choose the decoder |
 | `dec rs41\|imet\|c50` | SONDE with that type |
-| `dec cwdeep\|rttydeep` | The neural variants (only in a firmware built with `make NN=1`) |
 | `mycall CALL` | Your call sign (FT8/FT4) |
 | `qth LOCATOR` | Your locator (distance and bearing) |
 | `mem N HZ MODE`, `mem N off` | Set or clear BAND memory N (1–64) |
