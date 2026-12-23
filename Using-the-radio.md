@@ -25,8 +25,9 @@ test (`host/test_ui`), with test data.*
 - **Info line:** the zoom and span, the decoder (green with `*` while it is busy),
   STEREO and the RDS station name on WFM. With FT8, FT4 or WSPR, the switches for the
   spot map are at the right (see [[Decoders]]).
-- **Spectrum** with the frequency scale and a marker at the dial frequency, then the
-  **waterfall**.
+- **Spectrum**, drawn as a green line, with the frequency scale and a marker at the dial
+  frequency, then the **waterfall**. MENU > Spectrum > Panorama share sets how the
+  height is divided between them.
 - **Decoder lines:** decoded text, when a decoder is on. Tap them to clear them.
 - **Right rail:** the UTC clock, the battery, what each knob does now (TUNE with the
   step, VOL with the volume) and what its push does, and the audio output (SPK, HP or
@@ -80,7 +81,18 @@ the tabs and then the memory pages.
 
 The demodulator (USB, LSB, AM, SAM, CW, NFM, WFM) and the tuning step. A tap on a mode
 chooses it and returns to the main screen. In AM, tap AM again to switch between AM and
-AM BC (broadcast filter). A tap on a step chooses it.
+AM BC (broadcast filter).
+
+The tuning steps are 10 Hz, 100 Hz, 1k, 5k, 9k, 10k, 12.5k, 25k and 100k. A tap on a
+step chooses it. A short press of the tuning-knob button also moves to the next step.
+Some steps are useful for particular bands:
+
+- **9k:** medium-wave broadcast channels in Europe, Africa, Asia and Australia.
+- **12.5k and 25k:** VHF and UHF channels.
+
+Tuning snaps to a multiple of the step. The underlined digit of the frequency is the
+largest one that the step changes: the 1 kHz digit for 5k and 9k, the 10 kHz digit for
+12.5k and 25k.
 
 ## FILTER
 
@@ -110,21 +122,34 @@ number selects it for the volume knob. The tuning knob moves the selection.
 
 ![Noise reduction set to Neural](images/dsp-noise-neural.png)
 
-Set **NR type** to **Neural** to use HamNoise, a small neural network (MIT licence, by
-e04). The chip then shows **NR N**. The radio picks the model from the filter width:
+Set **NR type** to **Neural** to use a neural network for noise reduction. The chip then
+shows **NR N**. The radio picks the network from the filter width:
 
-- 1 kHz or less: the CW model.
-- More than 1 kHz: the voice model.
+- **More than 1 kHz:** Cooee NR, the radio's own voice network. It was trained on
+  speech received through a simulated SSB channel, mixed with noise recorded on the
+  Malahit, and learned partly from HamNoise v3. It removes noise between words almost
+  completely and keeps the voice clear.
+- **1 kHz or less:** the HamNoise CW model (MIT licence, by e04).
 
-**NR level** sets how much of the processed audio you hear. The rest is the original
-audio. Level 1 gives 30 % processed audio, level 5 (the default) 61 %, and level 10
-100 %.
+**NR level** sets how deep the noise reduction can go. The rest is the original audio.
+
+| NR level | The most it takes off |
+|---|---|
+| 1 | 3 dB |
+| 5 (default) | 16.5 dB |
+| 9 | 30 dB |
+| 10 | No limit: the network alone |
+
+Use a low level if the voice sounds processed. Use 9 or 10 for the quietest background.
 
 Neural NR removes all audio above 4.2 kHz and makes WFM stereo mono. Use it for SSB,
 CW and NFM voice. For AM and FM broadcasts, use Spectral.
 
-Neural NR adds 35 ms of delay and approximately 4 % DSP load (MENU > System > HW
-status).
+Neural NR delays the audio:
+
+- **Voice:** 45 ms. The voice network adds about 27 % DSP load (MENU > System > HW
+  status).
+- **CW:** 35 ms. The CW model adds about 5 % DSP load.
 
 ## DECODE
 
@@ -143,8 +168,8 @@ Works as DSP does.
   reduction, mixer gain reduction, frequency correction (Hz).
 - **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
   inverted colours, touch calibration (see [Touch calibration](#touch-calibration)).
-- **Spectrum:** averaging, range, colours, panorama share (spectrum against
-  waterfall), waterfall delay and gain, DC reject.
+- **Spectrum:** averaging, range, colours, panorama share, waterfall delay and gain,
+  DC reject.
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
   and reverse (see [Decoders: RTTY](Decoders#rtty)), My locator.
 - **System:** Set clock, knob 1 and knob 2 reverse, battery type, USB audio (see
@@ -174,6 +199,10 @@ Notes on some settings:
 - **Font:** **Default** (DejaVu Sans Mono) or **Cooee** (Cooee Mono Regular and Bold,
   and Cooee Display Black on the splash screen). Each Cooee character fills the same
   space as the Default one, so every screen keeps its layout.
+- **Panorama share:** how much of the height the spectrum takes, from 10 % to 90 %. The
+  waterfall takes the rest. The default is 50 %. It works with or without a decoder.
+  At a low share with no decoder, the waterfall is tall, and it fills from the top in
+  a few seconds.
 - **Colours:** the waterfall palette: Inferno, Turbo, Rainbow, Magma or Okabe-Ito (for
   colour-blind users).
 - **DC reject** (on by default) removes the spike at the centre of the scope at 1×

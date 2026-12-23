@@ -34,7 +34,7 @@ make rtt          # log over the ST-Link (RTT)
 The image must stay under **1 MB**: the radio's ROM DFU bootloader hangs when it erases
 the second flash bank, so the linker script refuses a larger image.
 
-`make HN=0` leaves out the neural noise reduction (the image is approximately 110 KB
+`make HN=0` leaves out the neural noise reduction (the image is approximately 185 KB
 smaller).
 
 ## Continuous integration
