@@ -109,9 +109,19 @@ there. The presets under it set a common width for the mode.
 
 Categories on the left, their settings on the right:
 
-- **AGC:** AGC mode (off, fast, medium, slow, long), AGC limit, AGC max gain.
+- **AGC:** AGC mode (off, fast, medium, slow, long), AGC limit, AGC max gain, and
+  **Manual gain**: the audio gain when AGC is off, −60 to +60 dB (default +20 dB).
 - **Noise:** noise reduction, its type (Spectral or Neural) and its level, noise
-  blanker, its threshold and its configuration (1–4).
+  blanker, its threshold and its configuration (1–6):
+  - 1 and 2 silence the samples hit by a pulse: 1 for short, sharp clicks; 2 for
+    pulses that ring longer.
+  - 3 and 4 fill the gap with a straight line, 5 and 6 ("cubic") with a curve. 3 and 5
+    are for short pulses, 4 and 6 for ringing ones.
+  - The filling settings (3 to 6) leave the smallest dent in a strong signal. The
+    curve (5, 6) follows SSB speech a few kHz from the dial best; the line (3, 4) is
+    best for a carrier on the dial.
+
+![DSP, Noise with cubic fill](images/dsp-noise-cubic.png)
 - **Squelch:** squelch, its threshold, adaptive squelch.
 - **Tone:** manual notch and its frequency, EQ presets, WFM stereo, and the auto notch.
   **Auto notch** (Off, Light, Strong) finds steady tones, such as heterodynes and
