@@ -166,6 +166,16 @@ NR OFF → NR → NR N. The radio picks the network from the filter width:
 
 Use a low level if the voice sounds processed. Use 9 or 10 for the quietest background.
 
+![Neural NR at level 10 on a 40 m LSB signal](images/nr-neural-7138.png)
+
+The graph shows 30 seconds of a weak 40 m LSB signal received on the Malahit (7.138 MHz,
+S6, mostly noise), with NR off and with neural NR at level 10. Both use the radio's own
+receive chain and audio processing. Between words, the noise drops by 28 dB. During speech,
+the level drops by only 3.6 dB, and below 1 kHz the voice is almost unchanged. On a signal
+this weak, level 10 also takes 5–12 dB off the voice between 1 and 2.5 kHz (the dark
+blocks in the lower waterfall): if the voice sounds thin, use a lower level. On strong
+signals, the voice comes through unchanged.
+
 Neural NR removes all audio above 4.2 kHz and makes WFM stereo mono. Use it for SSB,
 CW and NFM voice. For AM and FM broadcasts, use Spectral.
 
