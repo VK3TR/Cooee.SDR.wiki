@@ -19,9 +19,9 @@ test (`host/test_ui`), with test data.*
 - **S-meter** with the level in dBm, a scale to S9+60, and the SNR. Tap it for
   MENU > Radio.
 - **Chips** under the frequency: the mode, the filter, the AGC, then only what is on
-  (NR, or NR N for neural NR, NB, SQL, NOTCH, PRE, HI-Z, ATT). Tap the mode for MODE, the filter for FILTER,
-  the AGC to step it (off, fast, medium, slow, long). Tap any other chip to switch it
-  off.
+  (NB, SQL, NOTCH, PRE, HI-Z, ATT). Noise reduction is on the right rail. Tap the mode
+  for MODE, the filter for FILTER, the AGC to step it (off, fast, medium, slow, long).
+  Tap any other chip to switch it off.
 - **Info line:** the zoom and span, the decoder (green with `*` while it is busy),
   STEREO and the RDS station name on WFM. With FT8, FT4 or WSPR, the switches for the
   spot map are at the right (see [[Decoders]]).
@@ -30,8 +30,8 @@ test (`host/test_ui`), with test data.*
   height is divided between them.
 - **Decoder lines:** decoded text, when a decoder is on. Tap them to clear them.
 - **Right rail:** the UTC clock, the battery, what each knob does now (TUNE with the
-  step, VOL with the volume) and what its push does, and the audio output (SPK, HP or
-  BOTH).
+  step, VOL with the volume) and what its push does, and the **noise-reduction box**:
+  **NR OFF**, **NR** (spectral) or **NR N** (neural). Tap it to step through the three.
 
 Some decoders use the spectrum and waterfall area for a picture: SSTV, WEFAX, the
 QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR. See
@@ -52,7 +52,7 @@ QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR. See
 | Hold DSP 0.8 s | Noise reduction on / off. |
 | Hold MENU 0.8 s | Inverted colours on / off. Kept when the radio is off. The PC screen mirror still shows normal colours. |
 | Tap the battery | Its voltage for 2 s. |
-| Tap the output (SPK / HP / BOTH) | Speaker → headphones → both. |
+| Tap the NR box (right rail, bottom) | NR OFF → NR (spectral) → NR N (neural) → NR OFF. |
 | Power button, short / hold 1.5 s | Display off and on / save the settings and power off. |
 | Volume-knob button held at power-on | USB DFU bootloader, for installing firmware (as stock). |
 
@@ -122,8 +122,9 @@ number selects it for the volume knob. The tuning knob moves the selection.
 
 ![Noise reduction set to Neural](images/dsp-noise-neural.png)
 
-Set **NR type** to **Neural** to use a neural network for noise reduction. The chip then
-shows **NR N**. The radio picks the network from the filter width:
+Set **NR type** to **Neural** to use a neural network for noise reduction. The box at
+the bottom of the right rail then shows **NR N**. A tap on that box also steps
+NR OFF → NR → NR N. The radio picks the network from the filter width:
 
 - **More than 1 kHz:** Cooee NR, the radio's own voice network. It was trained on
   speech received through a simulated SSB channel, mixed with noise recorded on the
@@ -172,7 +173,8 @@ Works as DSP does.
   DC reject.
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
   and reverse (see [Decoders: RTTY](Decoders#rtty)), My locator.
-- **System:** Set clock, knob 1 and knob 2 reverse, battery type, USB audio (see
+- **System:** Set clock, knob 1 and knob 2 reverse, battery type, audio output
+  (Headphones, Speaker or Both; the volume-knob button also steps it), USB audio (see
   [[USB connections|USB-connections]]), haptic feedback, HW status.
 - **Credits:** who made what. The tuning knob scrolls it.
 
