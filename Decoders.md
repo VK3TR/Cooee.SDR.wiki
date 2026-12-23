@@ -51,6 +51,7 @@ console command `qth`.
 | NAVTEX | Marine safety messages | Host-tested |
 | WEFAX | HF weather fax | On air |
 | M17 | M17 digital voice/data headers and text | Host-tested |
+| ISM | 433.92 MHz weather sensors and remotes | Nexus on air; others host-tested |
 
 ---
 
@@ -269,11 +270,38 @@ channel in NFM. It shows the call signs, the type and CAN of each transmission (
 when you join it part-way), its META text and its length, and SMS packets. The Decoder
 label shows `M17 *` while a transmission comes in.
 
+## ISM
+
+Weather sensors and remotes on 433.92 MHz that use on-off keying (OOK), written by
+DL8LDN. Choosing ISM tunes 433.920 MHz AM; use a VHF/UHF antenna. One line for each
+transmission it decodes:
+
+| Device | Example line |
+|---|---|
+| Nexus, FreeTec NC-7345, TFA 30.3209 | `Nexus-TH id 229 ch1 16.5 C 14 %` |
+| Prologue, FreeTec NC-7104, ThermoPro TX-2 | `Prologue id 167 ch1 18.3 C 55 %` |
+| Acurite 609TXC | `Acurite-609 id 75 21.5 C 47 %` |
+| Oregon Scientific v2.1: THN132N, THR228N, THGR122N/228N, THGR968 | `Oregon THGR122N/228N id 188 ch1 22.6 C 41 %` |
+| Fine Offset WH2, Telldus | `WH2 id 123 19.4 C 53 %` |
+| EV1527 and PT2262 remotes, door bells, switches | `EV1527 id A5C3E key 8 (4 frames)` |
+
+Any other pulse train gets a one-line analysis: the number of pulses, the pulse and gap
+widths, PPM or PWM, and the first bits in hex, for example
+`OOK 27p mark 469-531 us gap 969-2000 us PPM 26b:E580A680`. A low battery adds `BAT LOW`.
+The Decoder label shows `ISM *` while a pulse train comes in.
+
+MENU > Decoders > **ISM channel** sets how far from 433.920 MHz a transmitter can be:
+±10, ±20 (the default) or ±40 kHz. Cheap sensors are often tens of kHz off. A wider
+channel also lets in more noise.
+
+FSK sensors (for example Fine Offset WH24 and WH25) are not decoded. On the radio, a
+Nexus sensor decodes; the other devices are tested on the PC with simulated signals.
+
 ## Console commands for decoders
 
 | Command | Effect |
 |---|---|
-| `dec off\|cw\|rtty\|ft8\|ft4\|wspr\|sonde\|horus\|aprs\|ais\|pocsag\|sstv\|mesh\|navtex\|wefax\|m17` | Choose the decoder |
+| `dec off\|cw\|rtty\|ft8\|ft4\|wspr\|sonde\|horus\|aprs\|ais\|pocsag\|sstv\|mesh\|navtex\|wefax\|m17\|ism` | Choose the decoder |
 | `dec rs41\|imet\|c50` | SONDE with that type |
 | `mycall CALL` | Your call sign (FT8/FT4) |
 | `qth LOCATOR` | Your locator (distance and bearing) |

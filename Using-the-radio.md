@@ -210,7 +210,8 @@ Works as DSP does.
 - **Spectrum:** averaging, range, colours, panorama share, waterfall delay and gain,
   DC reject.
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
-  and reverse (see [Decoders: RTTY](Decoders#rtty)), My locator.
+  and reverse (see [Decoders: RTTY](Decoders#rtty)), ISM channel (see
+  [Decoders: ISM](Decoders#ism)), My locator.
 - **System:** Set clock, knob 1 and knob 2 reverse, battery type, audio output
   (Headphones, Speaker or Both; the volume-knob button also steps it), USB audio (see
   [[USB connections|USB-connections]]), haptic feedback, HW status.
