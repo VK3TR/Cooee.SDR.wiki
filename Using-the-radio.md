@@ -113,7 +113,14 @@ Categories on the left, their settings on the right:
 - **Noise:** noise reduction, its type (Spectral or Neural) and its level, noise
   blanker, its threshold and its configuration (1–4).
 - **Squelch:** squelch, its threshold, adaptive squelch.
-- **Tone:** manual notch and its frequency, EQ presets, WFM stereo.
+- **Tone:** manual notch and its frequency, EQ presets, WFM stereo, and the auto notch.
+  **Auto notch** (Off, Light, Strong) finds steady tones, such as heterodynes and
+  carriers, and removes them before the noise reduction. Speech and noise go through:
+  Light takes away a whistle with no change to a voice; Strong removes it faster and
+  more deeply, and can soften long held vowels a little. It is off in CW (where the
+  tone is the signal) and on WFM.
+
+![DSP, Tone](images/dsp-tone.png)
 
 Tap a category, then a row. A tap on a switch or a choice changes it. A tap on a
 number selects it for the volume knob. The tuning knob moves the selection.
@@ -173,7 +180,7 @@ Works as DSP does.
 - **Radio:** antenna (50 Ohm or Hi-Z), preamp, attenuator, RF gain, LNA gain
   reduction, mixer gain reduction, frequency correction (Hz).
 - **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
-  inverted colours, touch calibration (see [Touch calibration](#touch-calibration)).
+  inverted colours.
 - **Spectrum:** averaging, range, colours, panorama share, waterfall delay and gain,
   DC reject.
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
@@ -220,12 +227,20 @@ Notes on some settings:
 - **Haptic:** feedback for each tap: Off, Audio (a click), Flash (the screen inverts
   for about 60 ms) or Both.
 - **Battery:** the setting is stored but has no effect yet.
+- **Touch:** touch filter and touch calibration (see [Touch calibration](#touch-calibration)).
+  The **touch filter** ignores a touch shorter than 40 ms (Low, the default), 60 ms
+  (Mid) or 80 ms (High). A worn or noisy panel can report a short touch that nobody
+  made, which taps a control or wakes a dark screen. Off takes a touch as soon as the
+  panel reports it. Use Mid or High if the radio still reacts to touches you did not
+  make.
+
+![MENU, Touch](images/menu-touch.png)
 
 ### Touch calibration
 
 ![Touch calibration](images/touch-cal.png)
 
-MENU > Display > Touch calibration corrects a touch panel that does not line up with
+MENU > Touch > Touch calibration corrects a touch panel that does not line up with
 the screen: for example, the tiles on the left respond only at their left edge, or a
 button only at its top edge. Most panels do not need it.
 
@@ -253,7 +268,19 @@ knob moves between fields). **Set** sets the clock; **Back** leaves it unchanged
 real-time clock keeps the time across power-off.
 
 FT8, FT4 and WSPR need the time within about 1 s. After you set it, FT8 decodes keep
-it correct, even on a quiet band with only one or two decodes a slot. The real-time
+it correct, even on a quiet band with only one or two decodes a slot. (A slot with one
+decode corrects the clock only when it is more than 0.3 s out: one station's timing
+also carries the error of that station's clock.)
+
+**Clock from an FM station.** Some FM stations send the date and the time in RDS
+(in Melbourne, Triple M on 105.1 MHz does; triple j, Nova and ABC Classic do not).
+Tune one on WFM:
+- If the clock was never set, the radio sets the date and the time from it, to about
+  0.1 s, and shows "Clock set from the FM station's RDS time".
+- If the clock has the time but not the date (Set clock and `make settime` set only
+  the time of day), the radio takes the date from the station and keeps its own time
+  of day. It shows "Date set from the FM station's RDS time".
+- Otherwise the radio keeps its own time, which FT8 or the PC set more accurately. The real-time
 clock can drift over weeks. If FT8 signals show on the waterfall but nothing decodes,
 set the clock again.
 

@@ -99,7 +99,7 @@ the USB console). Tap **SCOPE**, or hold the map for 0.8 s, to go back to the sc
 - The orange square is your locator: set it in MENU > Decoders > My locator (or the
   console command `qth`). Without it, the map has no paths.
 - Each station heard with a locator in the last hour is a dot at its locator, with a
-  great-circle line to you. One dot per call sign; the newest 64 are drawn.
+  white great-circle line to you. One dot per call sign; the newest 64 are drawn.
   - WSPR: every decode with a locator (types 1 and 3).
   - FT8 and FT4: the sender of a message that ends in a locator (`CQ K1ABC FN42`,
     `K1ABC W9XYZ EN52`). `RR73` is a sign-off, not a square. Other messages keep a
@@ -114,8 +114,8 @@ the USB console). Tap **SCOPE**, or hold the map for 0.8 s, to go back to the sc
 **Azimuth map.** Tap **AZIMUTH**: a map centred on your locator, with north up. Each
 station is at its true bearing from you, and its distance from the centre is its
 distance from you (an azimuthal equidistant map). The rings are every 5000 km; the
-edge of the disc is the far side of the Earth, 20,000 km away. The beam lines from the
-centre are straight, so you can read the bearing to point an antenna.
+edge of the disc is the far side of the Earth, 20,000 km away. The white beam lines from
+the centre are straight (the selected station's is orange), so you can read the bearing to point an antenna.
 
 ![Azimuth map with a station selected](images/wspr_azimuth_sel.png)
 
