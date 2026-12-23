@@ -83,6 +83,12 @@ The demodulator (USB, LSB, AM, SAM, CW, NFM, WFM) and the tuning step. A tap on 
 chooses it and returns to the main screen. In AM, tap AM again to switch between AM and
 AM BC (broadcast filter).
 
+In SAM (synchronous AM: the radio locks to the station's carrier), tap SAM again to step
+SAM → SAM-U → SAM-L → SAM. SAM-U keeps only the upper sideband, SAM-L only the lower;
+both keep the carrier lock. When a station next door splatters into one side, or the two
+sidebands fade at different times, choose the clean side. The radio keeps the choice. The
+filter edges are SAM's, used as one sideband (the low edge at least 100 Hz).
+
 The tuning steps are 10 Hz, 100 Hz, 1k, 5k, 9k, 10k, 12.5k, 25k and 100k. A tap on a
 step chooses it. A short press of the tuning-knob button also moves to the next step.
 Some steps are useful for particular bands:
