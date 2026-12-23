@@ -146,6 +146,11 @@ Use a low level if the voice sounds processed. Use 9 or 10 for the quietest back
 Neural NR removes all audio above 4.2 kHz and makes WFM stereo mono. Use it for SSB,
 CW and NFM voice. For AM and FM broadcasts, use Spectral.
 
+Neural NR and the FT8 or FT4 decoder cannot run at the same time: together they need
+more memory than the radio has. If you select NR N while FT8 or FT4 is decoding, or start
+FT8 or FT4 with NR N on, NR goes off and the decode panel shows
+"NR N: no room next to this decoder (NR off)". FT8 does not need noise reduction.
+
 Neural NR delays the audio:
 
 - **Voice:** 45 ms. The voice network adds about 27 % DSP load (MENU > System > HW
@@ -248,7 +253,9 @@ knob moves between fields). **Set** sets the clock; **Back** leaves it unchanged
 real-time clock keeps the time across power-off.
 
 FT8, FT4 and WSPR need the time within about 1 s. After you set it, FT8 decodes keep
-it correct.
+it correct, even on a quiet band with only one or two decodes a slot. The real-time
+clock can drift over weeks. If FT8 signals show on the waterfall but nothing decodes,
+set the clock again.
 
 ### My locator
 
