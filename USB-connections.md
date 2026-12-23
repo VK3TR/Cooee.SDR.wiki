@@ -41,12 +41,12 @@ Type `help` for the full list. The main commands:
 | `mem N HZ MODE`, `mem N off` | Set or clear BAND memory N (1–50) |
 | `gain N`, `att N`, `lna on\|off\|auto`, `mixer on\|off`, `preamp on\|off` | Receiver gain controls |
 | `out hp\|spk\|both` | Audio output |
-| `utc MS` | Set the clock (used by `make settime`) |
+| `utc MS [DAY]` | Set the clock: milliseconds since midnight UTC, and optionally the date as days since 1970-01-01 (used by `make settime`) |
 | `usbaudio` | Restart once with USB audio on |
 | `save` | Save the settings now |
 | `dfu` | Restart into the DFU bootloader for a firmware update |
 
-From a copy of the repository, `make settime` sets the radio's clock from the computer,
+From a copy of the repository, `make settime` sets the radio's clock and date from the computer,
 and `make dfu` sends `dfu`.
 
 ## CAT control

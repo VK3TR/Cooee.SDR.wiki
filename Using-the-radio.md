@@ -277,8 +277,8 @@ also carries the error of that station's clock.)
 Tune one on WFM:
 - If the clock was never set, the radio sets the date and the time from it, to about
   0.1 s, and shows "Clock set from the FM station's RDS time".
-- If the clock has the time but not the date (Set clock and `make settime` set only
-  the time of day), the radio takes the date from the station and keeps its own time
+- If the clock has the time but not the date (Set clock sets only the time of day;
+  `make settime` sets both), the radio takes the date from the station and keeps its own time
   of day. It shows "Date set from the FM station's RDS time".
 - Otherwise the radio keeps its own time, which FT8 or the PC set more accurately. The real-time
 clock can drift over weeks. If FT8 signals show on the waterfall but nothing decodes,

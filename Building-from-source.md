@@ -23,7 +23,7 @@ make test         # host tests: drivers against stock vectors, DSP, UI, every de
 make smoke        # boot the firmware in the Unicorn emulator, compare its set-up with stock
 make dfu          # ask the running firmware to restart in DFU mode
 make flash-dfu    # write build/malahit.bin over USB DFU
-make settime      # set the radio's clock from the computer
+make settime      # set the radio's clock and date from the computer
 make flash-swd    # write over an ST-Link
 make rtt          # log over the ST-Link (RTT)
 ```
