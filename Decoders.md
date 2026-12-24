@@ -95,8 +95,8 @@ the USB console). Tap **SCOPE**, or hold the map for 0.8 s, to go back to the sc
 
 ![Spot map, world view](images/wspr_map.png)
 
-- The map is centred on the Pacific, from 60° S to 80° N. Grid lines and labels
-  show the 2-character Maidenhead fields (20° × 10°).
+- The map is centred on the Pacific, from 60° S to 80° N. Each country has one of
+  seven colours (neighbours differ), with dark borders and coasts.
 - The orange square is your locator: set it in MENU > Decoders > My locator (or the
   console command `qth`). Without it, the map has no paths.
 - Each station heard with a locator in the last hour is a dot at its locator, with a
@@ -105,9 +105,12 @@ the USB console). Tap **SCOPE**, or hold the map for 0.8 s, to go back to the sc
   - FT8 and FT4: the sender of a message that ends in a locator (`CQ K1ABC FN42`,
     `K1ABC W9XYZ EN52`). `RR73` is a sign-off, not a square. Other messages keep a
     station already on the map fresh.
-- **Tap a field** to zoom into it: its 100 4-character squares, the stations in it
-  with their call signs, your own (MYCALL, or "home") if you are there, and the
-  paths that cross it. Tap again to go back to the world.
+- **Tap** to zoom into the 2-character Maidenhead field there (20° × 10°): the
+  stations in it with their call signs, your own (MYCALL, or "home") if you are there,
+  and the paths that cross it.
+- **Drag** the zoomed map to move it; it follows your finger, round the world east and
+  west and up to the poles. The strip at the bottom names the 4-character square at
+  the centre and counts the stations in view. Tap to go back to the world.
 - Choosing another decoder clears the map and starts on the scope.
 
 ![Spot map zoomed into the field QF](images/wspr_zoom.png)
@@ -129,8 +132,8 @@ the centre are straight (the selected station's is orange), so you can read the 
   a locator, the map asks you to set one.
 - Hold the map for 0.8 s to go back to the scope.
 
-*The map pictures are rendered by the host test with made-up spots. Land: Natural
-Earth 1:110m (public domain); coarse when zoomed.*
+*The map pictures are rendered by the host test with made-up spots. Countries:
+Natural Earth 1:110m admin-0 (public domain); coarse when zoomed.*
 
 ## CW
 
