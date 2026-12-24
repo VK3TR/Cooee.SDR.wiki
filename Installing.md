@@ -9,9 +9,10 @@ The page `web/flash.html` installs the latest image from **Chrome or Edge** on a
 computer (Windows, Linux, macOS or ChromeOS). You do not need `dfu-util` or any other
 tool. Firefox and Safari cannot do it, because they do not have Web Serial and WebUSB.
 
-1. Download [`web/flash.html`](https://github.com/VK3TR/Cooee.SDR/blob/main/web/flash.html)
-   (press **Download raw file**). Open it in Chrome or Edge: double-click it, or drag it
-   onto the browser.
+1. Open **https://vk3tr.github.io/Cooee.SDR/flash.html** in Chrome or Edge. To use it
+   offline, download [`web/flash.html`](https://github.com/VK3TR/Cooee.SDR/blob/main/web/flash.html)
+   (press **Download raw file**) and double-click it. Offline, choose the `.bin` file
+   yourself.
 2. **Firmware:** the page downloads the latest image from the repository's `firmware/`
    folder and checks it against `SHA256SUMS`. You can also choose a `.bin` file on your
    computer.

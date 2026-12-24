@@ -86,8 +86,9 @@ With USB audio on, the screen port moves from `-if04` to `-if07`.
 
 ## Screen on a PC
 
-The radio sends a live copy of its screen to a web page, `web/index.html` in the
-repository. In the page you can see the screen, touch it with the mouse, turn the knobs,
+The radio sends a live copy of its screen to a web page,
+[vk3tr.github.io/Cooee.SDR](https://vk3tr.github.io/Cooee.SDR/) (`web/index.html` in the
+repository). In the page you can see the screen, touch it with the mouse, turn the knobs,
 take screenshots and listen to the radio.
 
 ![The screen mirror page in Chrome](images/mirror-page.png)
@@ -103,8 +104,9 @@ costs nothing while no page is connected.
 ### Connect
 
 1. Connect the radio with USB.
-2. Open `web/index.html` in Chrome or Edge: double-click it, drag it onto the browser,
-   or press Ctrl+O. You can copy the file anywhere.
+2. Open **https://vk3tr.github.io/Cooee.SDR/** in Chrome or Edge. To use it offline,
+   open `web/index.html` from the repository instead: double-click it, drag it onto the
+   browser, or press Ctrl+O. You can copy the file anywhere.
 3. Press **Connect** and choose the radio's **screen** port: on Linux the one ending in
    `-if04` (usually `ttyACM2`; `-if07` with USB audio on); on Windows usually the
    highest of the three COM numbers. If you choose the wrong port, the page says so.
