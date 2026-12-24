@@ -168,6 +168,16 @@ a 170 Hz shift can show as 200 Hz; it still decodes correctly.
 **With fixed values**, the tones must be at 2125 and 2295 Hz (centre 2210 Hz, as LSB
 reception of amateur RTTY gives); on USB the polarity is inverted automatically.
 
+**Tuning guides:** tap **AUDIO** at the right of the info strip to see the audio
+(0–3 kHz) in the scope. Dashed lines then mark the tones the decoder uses: the mark in
+orange (**M** on the scale) and the space in blue (**S**). With fixed values they show
+where the tones must be, so tune until the two peaks sit on the lines. With Auto they
+appear when the decoder has locked and show the tones it found. Tap **RF** to go back.
+
+![RTTY tuning guides on the audio scope](images/rtty_guides.png)
+
+*A PC render of the screen, with a 170 Hz signal on the guides.*
+
 ## SONDE: weather-balloon radiosondes
 
 Tap **SONDE >** on the decoder screen to choose the type:
