@@ -3,6 +3,44 @@
 You do not need a compiler to install Cooee SDR. You write a ready-built image to the
 radio over USB.
 
+## The easy way: install from the browser
+
+The page `web/flash.html` installs the latest image from **Chrome or Edge** on a desktop
+computer (Windows, Linux, macOS or ChromeOS). You do not need `dfu-util` or any other
+tool. Firefox and Safari cannot do it, because they do not have Web Serial and WebUSB.
+
+1. Download [`web/flash.html`](https://github.com/VK3TR/Cooee.SDR/blob/main/web/flash.html)
+   (press **Download raw file**). Open it in Chrome or Edge: double-click it, or drag it
+   onto the browser.
+2. **Firmware:** the page downloads the latest image from the repository's `firmware/`
+   folder and checks it against `SHA256SUMS`. You can also choose a `.bin` file on your
+   computer.
+3. **DFU mode:** if the radio runs Cooee SDR, press **Connect to the radio**, choose the
+   console port, then press **Restart it into DFU**. The console port is the first of the
+   radio's three ports: `ttyACM0` (`-if00`) on Linux, usually the lowest COM number on
+   Windows. If the radio has the stock firmware, use the knob method in
+   [step 2](#2-put-the-radio-in-dfu-mode).
+4. **Bootloader:** press **Select the bootloader** and choose **STM32 BOOTLOADER**.
+5. **Install:** the first time, tick the backup box. The page reads all 2 MB of flash two
+   times, compares the reads and saves the file (see [step 3](#3-back-up-the-stock-firmware-do-not-skip)).
+   Then it erases only the sectors that the image needs, writes the image, reads it back to
+   verify it, and starts the new firmware. This takes about a minute. Keep the cable
+   connected until the page says **Done**.
+
+The page does not write the radio's own data at `0x080E0000`, and your settings (in the
+FRAM) do not change.
+
+If the bootloader is not in the browser's list:
+
+- **Windows:** install the WinUSB driver for **STM32 BOOTLOADER** (`0483:df11`) one time
+  with Zadig. `dfu-util` needs the same driver.
+- **Linux:** give the browser access to `0483:df11`. Make the file
+  `/etc/udev/rules.d/50-stm32-dfu.rules` with this line:
+  `SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", TAG+="uaccess"`.
+  Then run `sudo udevadm control --reload` and connect the radio again.
+
+The sections below do the same steps by hand, with `dfu-util` or STM32CubeProgrammer.
+
 ## 1. Get the image
 
 - **Recommended:** download the files from the latest release on the repository's

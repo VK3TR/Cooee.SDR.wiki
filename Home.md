@@ -49,7 +49,7 @@ The repository's `docs/ROADMAP.md` has the full status.
 
 ## Pages
 
-- [[Installing]]: download the firmware, back up the stock firmware, flash over USB,
+- [[Installing]]: install from the browser (Chrome or Edge), or download the firmware, back up the stock firmware and flash over USB,
   and go back to stock.
 - [[Using the radio|Using-the-radio]]: the screen, knobs, screens and menus, memories,
   clock and locator.
