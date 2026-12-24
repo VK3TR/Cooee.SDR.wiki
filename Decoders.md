@@ -285,9 +285,16 @@ transmission it decodes:
 | Fine Offset WH2, Telldus | `WH2 id 123 19.4 C 53 %` |
 | EV1527 and PT2262 remotes, door bells, switches | `EV1527 id A5C3E key 8 (4 frames)` |
 
-Any other pulse train gets a one-line analysis: the number of pulses, the pulse and gap
-widths, PPM or PWM, and the first bits in hex, for example
-`OOK 27p mark 469-531 us gap 969-2000 us PPM 26b:E580A680`. A low battery adds `BAT LOW`.
+Any other pulse train gets a one-line analysis: the range of pulse widths and of gap widths
+in microseconds, PPM or PWM, the number of bits and the first bits in hex, for example
+`OOK 469-531/969-2000 PPM 26b:E580A680`. When no bits can be read, the line gives the number
+of pulses instead (`OOK 27p 469-531/969-2000 PCM?`). A low battery adds `BAT LOW`.
+
+On the screen, each line starts with the UTC time (hours and minutes), for example
+`2358 Nexus-TH id 229 ch1 17.2 C 13 %`. Each sensor and each remote button keeps one
+line: a new reading replaces its old line and moves to the bottom, so one sensor that
+sends every minute does not push the others off. Lines from unknown pulse trains are
+always added. The USB log has every line.
 The Decoder label shows `ISM *` while a pulse train comes in.
 
 MENU > Decoders > **ISM channel** sets how far from 433.920 MHz a transmitter can be:
