@@ -23,12 +23,21 @@ test (`host/test_ui`), with test data.*
   for MODE, the filter for FILTER, the AGC to step it (off, fast, medium, slow, long).
   Tap any other chip to switch it off.
 - **Info line:** the zoom and span, the decoder (green with `*` while it is busy),
-  STEREO and the RDS station name on WFM. With FT8, FT4 or WSPR, the switches for the
-  spot map are at the right (see [[Decoders]]).
+  STEREO and the RDS station name on WFM. At the right, **AUDIO** or **RF** switches the
+  spectrum and waterfall between the radio frequencies and the receiver's audio (0–3 kHz);
+  the button names the view a tap shows. FT8, FT4 and WSPR start on the audio, the rest on
+  RF, and choosing a decoder goes back to its own. With FT8, FT4 or WSPR, the switches for
+  the spot map are also at the right (see [[Decoders]]).
 - **Spectrum**, drawn as a green line, with the frequency scale and a marker at the dial
   frequency, then the **waterfall**. MENU > Spectrum > Panorama share sets how the
   height is divided between them.
-- **Decoder lines:** decoded text, when a decoder is on. Tap them to clear them.
+- **Decoder lines:** decoded text, when a decoder is on. Tap them to enlarge the text:
+  the waterfall keeps the top fifth of the area (no spectrum line or scale) and the text
+  shows the last 12 lines. Tap the text again for the normal layout. Hold the text 0.8 s
+  to clear it.
+
+  ![Decoder text enlarged](images/main_dec_big.png)
+
 - **Right rail:** the UTC clock, the battery, what each knob does now (TUNE with the
   step, VOL with the volume) and what its push does, and the **noise-reduction box**:
   **NR OFF**, **NR** (spectral) or **NR N** (neural). Tap it to step through the three.
@@ -49,6 +58,8 @@ QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR. See
 | Any knob button on a screen | Back to the main screen. |
 | Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. |
 | Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× (160 / 80 / 40 kHz span). |
+| Tap the decoder lines | Enlarge the decoder text (12 lines); tap again for the normal layout. |
+| Hold the decoder lines 0.8 s | Clear them. |
 | Hold DSP 0.8 s | Noise reduction on / off. |
 | Hold MENU 0.8 s | Inverted colours on / off. Kept when the radio is off. The PC screen mirror still shows normal colours. |
 | Tap the battery | Its voltage for 2 s. |
