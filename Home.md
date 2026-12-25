@@ -11,7 +11,7 @@ and the decoders. It has no activation or licence mechanism. The licence is GPL 
 
 - **Receiver:** AM, SAM, LSB, USB, CW, NFM, and WFM mono or stereo with RDS. Variable
   filters, AGC, noise blanker, noise reduction (spectral, or neural: Cooee NR, the
-  radio's own voice network, and the HamNoise CW model), squelch, EQ and notch. 160 kHz
+  radio's own voice and CW networks), squelch, EQ and notch. 160 kHz
   span.
 - **Screen and controls:** buttons for BAND, MODE, FILTER, DSP, DECODE and MENU on
   the left, what the knobs do on the right, and the frequency, S-meter, spectrum and
