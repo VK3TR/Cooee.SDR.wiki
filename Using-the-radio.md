@@ -91,20 +91,26 @@ a low level and disconnect the coax at the attenuator: the reading must drop to 
 
 ### Wide spectrum
 
-The receiver takes in 160 kHz at a time. The **wide** zoom shows 480 kHz: hold the
-spectrum for 2 s until the info line shows "wide 480 kHz, muted".
+The receiver takes in 160 kHz at a time. The two **wide** zooms show 480 kHz and
+960 kHz. Hold the spectrum for 0.8 s until the info line shows "wide 480 kHz, muted";
+hold it again for "wide 960 kHz, muted".
 
-- **How it works:** the radio retunes to four points around the tuned frequency, one
-  after the other, and joins the four pieces. Each piece is 120 kHz wide. A full sweep
-  takes about 50 ms, about 10 times a second.
-- **The audio is muted** while the wide view is shown, because the receiver is away from
-  your frequency for half of each sweep.
-- **Decoders** also get these gaps. Use the wide view to look, then go back to 1×, 2× or
-  4× to listen or decode.
+- **How it works:** the radio retunes to four (480 kHz) or eight (960 kHz) points around
+  the tuned frequency, one after the other, and joins the pieces. Each piece is 120 kHz
+  wide. The view refreshes about 9 times a second at 480 kHz and about 7 times at
+  960 kHz.
+- **The audio is muted** while a wide view is shown, because the receiver is away from
+  your frequency for most of each sweep.
+- **Decoders pause** in the wide views, and the info line shows, for example,
+  "FT8 paused". The decoder starts again when you go back to 1×, 2× or 4×.
+- **The S-meter and SNR** keep their last values in the wide views.
 - **Tap to tune** works as at the other zooms. The radio retunes, and the view moves with
   it.
 - **The RF gain control** also sees the outer pieces. A strong signal up to 240 kHz away
-  can turn the gain down.
+  (480 kHz away at 960 kHz) can turn the gain down, for example a broadcast band at the
+  edge of the view.
+- **Resolution:** at 960 kHz each column of the display is 2.5 kHz wide, so signals
+  close together merge. Use 480 kHz to separate them.
 
 The tuner settles in under 1 ms after a retune, so each piece is clean. Only the middle
 ±60 kHz of each 160 kHz piece is used: near the edges, signals from outside fold back in.
@@ -120,7 +126,7 @@ The tuner settles in under 1 ms after a retune, so each piece is clean. Only the
 | Both knob buttons held | Reset all settings to defaults (stock manual §6.1). |
 | Any knob button on a screen | Back to the main screen. |
 | Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. |
-| Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× / wide (160 / 80 / 40 / 480 kHz span). See [Wide spectrum](#wide-spectrum). |
+| Hold the spectrum or waterfall 0.8 s | Zoom 1× / 2× / 4× / wide / wide (160 / 80 / 40 / 480 / 960 kHz span). See [Wide spectrum](#wide-spectrum). |
 | Tap the decoder lines | Enlarge the decoder text (12 lines); tap again for the normal layout. |
 | Hold the decoder lines 0.8 s | Clear them. |
 | Hold DSP 0.8 s | Noise reduction on / off. |
