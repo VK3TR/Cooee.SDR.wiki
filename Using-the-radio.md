@@ -92,8 +92,10 @@ a low level and disconnect the coax at the attenuator: the reading must drop to 
 ### Wide spectrum
 
 The receiver takes in 160 kHz at a time. The two **wide** zooms show 480 kHz and
-960 kHz. Hold the spectrum for 0.8 s until the info line shows "wide 480 kHz, muted";
-hold it again for "wide 960 kHz, muted".
+960 kHz. Hold the right half of the spectrum for 0.8 s to make the view one step
+wider: from 160 kHz, once for "wide 480 kHz, muted" and again for "wide 960 kHz,
+muted". Hold the left half to go back one step, or put two fingers on the spectrum,
+one on each half, to go straight back to 160 kHz.
 
 ![Wide spectrum, 480 kHz](images/wide480.png)
 
@@ -130,7 +132,9 @@ The tuner settles in under 1 ms after a retune, so each piece is clean. Only the
 | Both knob buttons held | Reset all settings to defaults (stock manual §6.1). |
 | Any knob button on a screen | Back to the main screen. |
 | Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. |
-| Hold the spectrum or waterfall 0.8 s | Zoom 1× / 2× / 4× / wide / wide (160 / 80 / 40 / 480 / 960 kHz span). See [Wide spectrum](#wide-spectrum). |
+| Hold the left half of the spectrum or waterfall 0.8 s | One width narrower: 960 → 480 → 160 → 80 → 40 kHz. At 40 kHz it stays. |
+| Hold the right half of the spectrum or waterfall 0.8 s | One width wider: 40 → 80 → 160 → 480 → 960 kHz. At 960 kHz it stays. See [Wide spectrum](#wide-spectrum). |
+| Two fingers on the spectrum or waterfall, one on each half | 160 kHz |
 | Tap the decoder lines | Enlarge the decoder text (12 lines); tap again for the normal layout. |
 | Hold the decoder lines 0.8 s | Clear them. |
 | Hold DSP 0.8 s | Noise reduction on / off. |
