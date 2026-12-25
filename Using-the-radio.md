@@ -16,8 +16,8 @@ test (`host/test_ui`), with test data.*
   screen's button is highlighted.
 - **Frequency** (orange MHz and kHz, white Hz). The digit of the tuning step is
   underlined. Tap the frequency for the keypad.
-- **S-meter** with the level in dBm, a scale to S9+60, and the SNR. Tap it for
-  MENU > Radio.
+- **S-meter** with the level in dBm, a scale to S9+60, and the SNR. It is calibrated
+  against a signal generator (see [S-meter](#s-meter)). Tap it for MENU > Radio.
 - **Chips** under the frequency: the mode, the filter, the AGC, then only what is on
   (NB, SQL, NOTCH, PRE, HI-Z, ATT). Noise reduction is on the right rail. Tap the mode
   for MODE, the filter for FILTER, the AGC to step it (off, fast, medium, slow, long).
@@ -45,6 +45,49 @@ test (`host/test_ui`), with test data.*
 Some decoders use the spectrum and waterfall area for a picture: SSTV, WEFAX, the
 QR code of a balloon's position, and the spot map of FT8, FT4 and WSPR. See
 [[Decoders]].
+
+### S-meter
+
+The S-meter uses the IARU scale for HF:
+
+- **S9** is −73 dBm (50 µV into 50 Ω). Each S unit is 6 dB, so S1 is −121 dBm.
+- The scale goes from S0 (−127 dBm) to S9+60 (−13 dBm). Above S9 the reading shows the
+  dB over S9 in amber, for example **S9+20**.
+- The S reading is the nearest S unit to the dBm reading beside it. For example, S9 is
+  from −76 to −70 dBm.
+
+The meter measures the power in the receive filter, so on a weak signal it includes the
+noise in the filter. The panorama's dBm scale and the squelch threshold use the same
+calibration as the S-meter.
+
+**Calibration.** On 25 December 2026, the S-meter was calibrated with a tinySA as a
+signal generator. The tinySA was in low output mode (sine wave), and it was connected
+through 20, 40 or 50 dB of fixed attenuators to the antenna socket. The radio was in USB,
+with the carrier as a 1 kHz tone. Before the calibration, the meter read 13 dB low.
+
+| Signal at the antenna socket | On 20 m the radio now reads |
+|---|---|
+| −121 dBm (S1) | −122 dBm (after the noise in the filter is subtracted) |
+| −109 dBm (S3) | −110 dBm |
+| −97 dBm (S5) | −98 dBm |
+| −85 dBm (S7) | −85 dBm |
+| −73 dBm (S9) | −73 dBm |
+| −53 dBm (S9+20) | −53 to −54 dBm |
+| −33 dBm (S9+40) | −33 dBm |
+
+- From S1 to S9+40, the reading is correct to within about 1 dB.
+- The reading stays correct when the RF gain changes. At S9+20 the radio reduced the gain
+  from 30 to 18 dB, and at S9+40 to 0 dB, and the reading did not change.
+- S9 reads −73 dBm on 80, 40 and 20 m. On 10 m it reads about 2 dB low (−75 dBm).
+- At S9+40, the RF gain is at its minimum. A signal much stronger than −33 dBm overloads
+  the receiver.
+
+**To check the calibration yourself,** use a signal generator with an accurate level and
+fixed attenuators that bring it down to the S-meter's range. Do not use the generator at
+the bottom of its range: at low levels, signal leaks out of its case and cables. For
+example, with an original tinySA in low output mode (−76 to −6 dBm), use 40 dB of
+attenuators and set it to −33 dBm for S9. Disconnect the antenna. To check for leakage, set
+a low level and disconnect the coax at the attenuator: the reading must drop to the noise.
 
 ## Knobs and touch
 
@@ -370,6 +413,7 @@ The keypad tunes exactly to what you type.
 
 ## Known limitations
 
-- The S-meter is not calibrated against a signal generator.
+- The S-meter reads about 2 dB low on 10 m (see [S-meter](#s-meter)). It was checked on
+  80, 40, 20 and 10 m only.
 - WFM stereo on headphones is not yet checked by ear (left and right could be swapped).
 - Stock's USB audio output (PC to radio) and USB network functions are not provided.
