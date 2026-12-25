@@ -236,12 +236,11 @@ NR OFF → NR → NR N. The radio picks the network from the filter width:
 - **More than 1 kHz:** Cooee NR, the radio's own voice network. It was trained on
   speech received through simulated SSB and AM channels, mixed with real HF noise:
   69 hours recorded on the Malahit and on KiwiSDR receivers around the world, at all
-  times of day. It also learned partly from HamNoise v3. It removes noise between words
-  almost completely and keeps the voice clear, in SSB and in AM.
+  times of day. It removes noise between words almost completely and keeps the voice
+  clear, in SSB and in AM.
 - **1 kHz or less:** Cooee NR for CW, the same kind of network with its bands
   made for CW tones. It was trained on simulated Morse (10 to 45 WPM, hand-sent and
-  machine-sent, with fading, drift and chirp) over the same real HF noise. It replaced
-  the HamNoise CW model in December 2026.
+  machine-sent, with fading, drift and chirp) over the same real HF noise.
 
 **NR level** sets how deep the noise reduction can go. The rest is the original audio.
 
@@ -274,9 +273,9 @@ at the same level. Between elements, the noise drops by 61 dB, so the gaps are s
 lower levels, some of the noise stays in the gaps.
 
 On 112 CW recordings from KiwiSDR receivers, with real noise added at known levels, the
-CW network at level 5 removes 3–9 dB more noise than the HamNoise CW model did. The
-radio's CW-DEEP decoder reads its output as well as the unprocessed audio, or better, from
-+4 dB SNR (in 500 Hz) up; with HamNoise CW its character error rate was up to 26 points higher.
+CW network at level 5 makes the radio's CW decoder more accurate at every signal level. At
+0 dB SNR (in 500 Hz), 60 % of characters are wrong instead of 93 %; at +8 dB, 27 % instead
+of 35 %.
 
 **In AM,** the current network removes about as much noise as in SSB. The previous version
 removed almost no noise in AM. On simulated signals through the radio's own receive chain,
