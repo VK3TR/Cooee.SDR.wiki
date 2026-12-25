@@ -89,6 +89,26 @@ example, with an original tinySA in low output mode (−76 to −6 dBm), use 40 
 attenuators and set it to −33 dBm for S9. Disconnect the antenna. To check for leakage, set
 a low level and disconnect the coax at the attenuator: the reading must drop to the noise.
 
+### Wide spectrum
+
+The receiver takes in 160 kHz at a time. The **wide** zoom shows 480 kHz: hold the
+spectrum for 2 s until the info line shows "wide 480 kHz, muted".
+
+- **How it works:** the radio retunes to four points around the tuned frequency, one
+  after the other, and joins the four pieces. Each piece is 120 kHz wide. A full sweep
+  takes about 50 ms, about 10 times a second.
+- **The audio is muted** while the wide view is shown, because the receiver is away from
+  your frequency for half of each sweep.
+- **Decoders** also get these gaps. Use the wide view to look, then go back to 1×, 2× or
+  4× to listen or decode.
+- **Tap to tune** works as at the other zooms. The radio retunes, and the view moves with
+  it.
+- **The RF gain control** also sees the outer pieces. A strong signal up to 240 kHz away
+  can turn the gain down.
+
+The tuner settles in under 1 ms after a retune, so each piece is clean. Only the middle
+±60 kHz of each 160 kHz piece is used: near the edges, signals from outside fold back in.
+
 ## Knobs and touch
 
 | Control | Action |
@@ -100,7 +120,7 @@ a low level and disconnect the coax at the attenuator: the reading must drop to 
 | Both knob buttons held | Reset all settings to defaults (stock manual §6.1). |
 | Any knob button on a screen | Back to the main screen. |
 | Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. |
-| Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× (160 / 80 / 40 kHz span). |
+| Hold the spectrum or waterfall 2 s | Zoom 1× / 2× / 4× / wide (160 / 80 / 40 / 480 kHz span). See [Wide spectrum](#wide-spectrum). |
 | Tap the decoder lines | Enlarge the decoder text (12 lines); tap again for the normal layout. |
 | Hold the decoder lines 0.8 s | Clear them. |
 | Hold DSP 0.8 s | Noise reduction on / off. |
