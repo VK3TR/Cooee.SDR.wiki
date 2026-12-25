@@ -95,6 +95,10 @@ The receiver takes in 160 kHz at a time. The two **wide** zooms show 480 kHz and
 960 kHz. Hold the spectrum for 0.8 s until the info line shows "wide 480 kHz, muted";
 hold it again for "wide 960 kHz, muted".
 
+![Wide spectrum, 480 kHz](images/wide480.png)
+
+![Wide spectrum, 960 kHz](images/wide960.png)
+
 - **How it works:** the radio retunes to four (480 kHz) or eight (960 kHz) points around
   the tuned frequency, one after the other, and joins the pieces. Each piece is 120 kHz
   wide. The view refreshes about 9 times a second at 480 kHz and about 7 times at
