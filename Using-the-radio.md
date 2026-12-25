@@ -204,9 +204,10 @@ the bottom of the right rail then shows **NR N**. A tap on that box also steps
 NR OFF → NR → NR N. The radio picks the network from the filter width:
 
 - **More than 1 kHz:** Cooee NR, the radio's own voice network. It was trained on
-  speech received through a simulated SSB channel, mixed with noise recorded on the
-  Malahit, and learned partly from HamNoise v3. It removes noise between words almost
-  completely and keeps the voice clear.
+  speech received through simulated SSB and AM channels, mixed with real HF noise:
+  69 hours recorded on the Malahit and on KiwiSDR receivers around the world, at all
+  times of day. It also learned partly from HamNoise v3. It removes noise between words
+  almost completely and keeps the voice clear, in SSB and in AM.
 - **1 kHz or less:** the HamNoise CW model (MIT licence, by e04).
 
 **NR level** sets how deep the noise reduction can go. The rest is the original audio.
@@ -228,10 +229,16 @@ receive chain and audio processing. Between words, the noise drops by 28 dB. Dur
 the level drops by only 3.6 dB, and below 1 kHz the voice is almost unchanged. On a signal
 this weak, level 10 also takes 5–12 dB off the voice between 1 and 2.5 kHz (the dark
 blocks in the lower waterfall): if the voice sounds thin, use a lower level. On strong
-signals, the voice comes through unchanged.
+signals, the voice comes through unchanged. (This graph was made with the previous version
+of the network. On SSB the current version gives almost the same result.)
 
-Neural NR removes all audio above 4.2 kHz and makes WFM stereo mono. Use it for SSB,
-CW and NFM voice. For AM and FM broadcasts, use Spectral.
+**In AM,** the current network removes about as much noise as in SSB. The previous version
+removed almost no noise in AM. On simulated signals through the radio's own receive chain,
+it improves the speech-to-noise ratio (SI-SDR) by about 6.7 dB in AM and 7.2 dB in SSB.
+
+Neural NR removes all audio above 4.2 kHz and makes WFM stereo mono. Use it for voice in
+SSB, AM, CW and NFM. The network was trained on speech only, so it can damage music: for
+music on AM, and for FM broadcasts, use Spectral.
 
 Neural NR and the FT8 or FT4 decoder cannot run at the same time: together they need
 more memory than the radio has. If you select NR N while FT8 or FT4 is decoding, or start
