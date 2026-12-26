@@ -144,6 +144,35 @@ and lists the inputs to choose from.
 **Mute radio speaker** switches the radio's own speaker off while the page is
 connected. It comes back on when the page disconnects or closes.
 
+### Band plan
+
+The **Band plan** section, below the audio controls, holds the frequencies each decoder
+tunes to when you pick it: FT8, FT4, WSPR, CW, RTTY, SSTV, APRS, AIS, MESH, HORUS, SONDE,
+POCSAG, ISM, and the NAVTEX and WEFAX lists. Click its heading to open it.
+
+1. Press **Load from radio**.
+2. Change a frequency (kHz) or mode, or add or remove a row. A list holds up to 12
+   entries (10 for NAVTEX and WEFAX). The single-channel services (APRS to ISM) have
+   exactly one.
+3. Press **Send to radio**. The radio checks the whole list first: if anything is wrong,
+   it keeps its own lists and the page says so. Otherwise it uses them at once and keeps
+   them when it is off.
+
+**Reset radio to defaults** puts the built-in lists back. **Save file** and **Open file**
+keep a copy on the computer. The amateur band limits, the NCDXF beacon frequencies and
+the WWV frequencies cannot be changed.
+
+### Memories
+
+The **Memories** section holds the 64 BAND memories, in 4 pages of 16. Press **Load from
+radio**, then change the frequency (kHz), mode or passband (Hz) of any cell. Clear the
+frequency to empty a cell. You can also empty or sort a page. **Send to radio** replaces
+all 64 at once; the radio checks them first and saves them a few seconds later.
+**Save file** and **Open file** keep a copy on the computer.
+
+Both sections need firmware from 26 December 2026 or later; with older firmware the page
+says the radio did not answer. Both were contributed by DL8LDN.
+
 ### Notes
 
 - Colours are sent at 16 bits per pixel, so the copy can differ very slightly from the

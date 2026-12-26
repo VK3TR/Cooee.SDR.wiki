@@ -98,7 +98,8 @@ the USB console). Tap **SCOPE**, or hold the map for 0.8 s, to go back to the sc
 
 ![Spot map, world view](images/wspr_map.png)
 
-- The map is centred on the Pacific, from 60° S to 80° N. Each country has one of
+- The map is centred on the Pacific, from 60° S to 80° N. To centre it on Europe, the
+  Americas or Oceania, use MENU > Decoders > Map centre. Each country has one of
   seven colours (neighbours differ), with dark borders and coasts.
 - The orange square is your locator: set it in MENU > Decoders > My locator (or the
   console command `qth`). Without it, the map has no paths.
