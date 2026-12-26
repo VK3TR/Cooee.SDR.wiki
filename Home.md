@@ -15,10 +15,11 @@ and the decoders. It has no activation or licence mechanism. The licence is GPL 
   span.
 - **Screen and controls:** buttons for BAND, MODE, FILTER, DSP, DECODE and MENU on
   the left, what the knobs do on the right, and the frequency, S-meter, spectrum and
-  waterfall between them. Tap the spectrum to tune. 64 memories.
+  waterfall between them. Tap the spectrum to tune onto a signal. Shortwave station names
+  over the spectrum. 64 memories.
 - **Decoders on the radio:** FT8, FT4, WSPR, CW, RTTY, weather-balloon radiosondes,
   Horus balloons, APRS, AIS, POCSAG pagers, SSTV pictures, Meshtastic, NAVTEX,
-  radiofax, M17 and 433 MHz weather sensors. FT8, FT4 and WSPR stations show on a world map and an azimuth map
+  radiofax, M17, 433 MHz weather sensors, the NCDXF beacons and WWV time signals. FT8, FT4 and WSPR stations show on a world map and an azimuth map
   around your locator.
 - **USB:** a log and command console, Kenwood TS-480 CAT control, USB audio (receiver
   audio and I/Q), and a live copy of the screen in a web browser, where you can also
@@ -43,7 +44,7 @@ The firmware runs every day on the developer's radio. On this wiki:
 
 | Works on air | Host-tested only |
 |---|---|
-| Receiver, all modes; FT8/FT4; WSPR; APRS; AIS; SSTV; POCSAG; Meshtastic; WEFAX; ISM (Nexus sensors) | CW, RTTY, radiosondes, Horus, NAVTEX, M17, ISM (other sensors) |
+| Receiver, all modes; FT8/FT4; WSPR; APRS; AIS; SSTV; POCSAG; Meshtastic; WEFAX; ISM (Nexus sensors) | CW, RTTY, radiosondes, Horus, NAVTEX, M17, ISM (other sensors), NCDXF, WWV |
 
 The repository's `docs/ROADMAP.md` has the full status.
 

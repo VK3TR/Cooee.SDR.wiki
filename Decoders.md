@@ -24,7 +24,8 @@ power-on):
 - APRS 145.175 MHz, AIS 162.000 MHz, Meshtastic 919.875 MHz, HORUS 434.1985 MHz USB,
   POCSAG 148.3375 MHz, SONDE 401.5 MHz (it stays put if you are already in
   400–406 MHz).
-- NAVTEX and WEFAX: the nearest frequency in their list.
+- NAVTEX, WEFAX and WWV: the nearest frequency in their list.
+- NCDXF: the beacon frequency in the amateur band you are on, else the nearest (CW).
 
 The console logs `decoder preset: <Hz> <mode>, <band>`. The list is in
 `app/band_plan.c`. Typed frequencies and tuning are never moved.
@@ -52,6 +53,8 @@ console command `qth`.
 | WEFAX | HF weather fax | On air |
 | M17 | M17 digital voice/data headers and text | Host-tested |
 | ISM | 433.92 MHz weather sensors and remotes | Nexus on air; others host-tested |
+| NCDXF | The NCDXF/IARU beacon network | Host-tested; schedule runs on air |
+| WWV | WWV/WWVH time code: sets the clock | Host-tested; locks to the seconds on air |
 
 ---
 
@@ -317,11 +320,53 @@ channel also lets in more noise.
 FSK sensors (for example Fine Offset WH24 and WH25) are not decoded. On the radio, a
 Nexus sensor decodes; the other devices are tested on the PC with simulated signals.
 
+## NCDXF: the beacon network
+
+The NCDXF/IARU beacons are 18 stations around the world. They take turns on 14.100,
+18.110, 21.150, 24.930 and 28.200 MHz. Each beacon sends for 10 s every 3 minutes: its
+call sign at 22 wpm, then four 1 s dashes at 100 W, 10 W, 1 W and 0.1 W. It then
+moves to the next band up. So the dashes you hear show how open the path is.
+
+Choosing NCDXF tunes the beacon frequency in CW, with the dial 650 Hz below it (the
+tone is in the middle of the CW filter). The decoder needs the clock right to about a
+second: without it, the strip says **set clock**. The strip shows the beacon on the air
+and the seconds left in its slot. Each beacon heard gives a line, for example:
+
+    03:52:20 14.100 VK6RBP Australia       1W +14 dB  2710 km 281
+
+This is the weakest dash heard, the SNR of the 100 W dash, and the distance and bearing
+from your locator (MENU > Decoders > My locator). Beacons not heard give no line.
+
+The world map and the azimuth map mark all 18 beacons with grey dots. A beacon heard in
+the last hour is drawn as a spot, with its path from your location. Change the band while the decoder runs to follow the beacons up the
+bands; a slot that you tuned away from during its 10 s is not reported.
+
+## WWV: time signals
+
+WWV (Colorado) and WWVH (Hawaii) send a time code on 2.5, 5, 10, 15, 20 and 25 MHz:
+a 100 Hz tone, one bit a second, a full frame each minute. Choosing WWV tunes the
+nearest of these frequencies in AM. The strip shows **search**, **seconds** (the
+decoder has found the second pulses) or **time ok**. The text shows the bits of the
+minute as they come in (`0`, `1`, `P` for a marker, `?` when unsure), then the decoded time:
+
+    04:13 UTC 2026 day 360  DUT1 +0.3 s  clock +1234 ms (check)
+
+"(check)" shows until two frames agree. Then the radio sets its clock: if the clock is
+1 s or more out, or was never set, it steps; otherwise it slews (changes speed until
+correct). It also writes the real-time clock. The decoder takes off the time the signal
+takes to come from the nearer station (from your locator), about 3.3 ms for each
+1000 km.
+
+The decoder needs about 12 dB of signal over the noise in ±300 Hz. In Australia, WWVH on
+10 MHz is usually best at night. On 10 MHz, BPM (China) can be stronger. BPM sends a
+different time code, which this decoder does not read: then all bits show as holes and
+no time is decoded.
+
 ## Console commands for decoders
 
 | Command | Effect |
 |---|---|
-| `dec off\|cw\|rtty\|ft8\|ft4\|wspr\|sonde\|horus\|aprs\|ais\|pocsag\|sstv\|mesh\|navtex\|wefax\|m17\|ism` | Choose the decoder |
+| `dec off\|cw\|rtty\|ft8\|ft4\|wspr\|sonde\|horus\|aprs\|ais\|pocsag\|sstv\|mesh\|navtex\|wefax\|m17\|ism\|ncdxf\|wwv` | Choose the decoder |
 | `dec rs41\|imet\|c50` | SONDE with that type |
 | `mycall CALL` | Your call sign (FT8/FT4) |
 | `qth LOCATOR` | Your locator (distance and bearing) |

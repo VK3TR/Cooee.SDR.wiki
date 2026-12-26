@@ -131,7 +131,7 @@ The tuner settles in under 1 ms after a retune, so each piece is clean. Only the
 | Volume-knob button, short / long | Output speaker → headphones → both / save the settings now. |
 | Both knob buttons held | Reset all settings to defaults (stock manual §6.1). |
 | Any knob button on a screen | Back to the main screen. |
-| Tap the spectrum or waterfall | Tune there, rounded to the nearest kHz. |
+| Tap the spectrum or waterfall | Tune onto the signal under your finger: AM and SAM to the carrier (nearest kHz), NFM to its centre, CW so the tone is at the filter's pitch, USB and LSB to the edge of the voice (nearest 50 Hz). With no signal there: the nearest kHz to your finger. WFM tunes where you tap. |
 | Hold the left half of the spectrum or waterfall 0.8 s | One width narrower: 960 → 480 → 160 → 80 → 40 kHz. At 40 kHz it stays. |
 | Hold the right half of the spectrum or waterfall 0.8 s | One width wider: 40 → 80 → 160 → 480 → 960 kHz. At 960 kHz it stays. See [Wide spectrum](#wide-spectrum). |
 | Two fingers on the spectrum or waterfall, one on each half | 160 kHz |
@@ -318,7 +318,7 @@ Works as DSP does.
 - **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
   inverted colours.
 - **Spectrum:** averaging, range, colours, panorama share, waterfall delay and gain,
-  DC reject.
+  DC reject, Stations and Station knob (see below).
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
   and reverse (see [Decoders: RTTY](Decoders#rtty)), ISM channel (see
   [Decoders: ISM](Decoders#ism)), My locator.
@@ -373,6 +373,34 @@ Notes on some settings:
 
 ![MENU, Touch](images/menu-touch.png)
 
+### Station names
+
+MENU > Spectrum > **Stations** shows the names of shortwave broadcast stations over
+the spectrum. The names come from the EiBi schedule (www.eibispace.de), built into the
+firmware. Each name has a small tick at its frequency.
+
+- **Heard** (default): only the stations that are scheduled now *and* have a signal at
+  their frequency. These names are amber.
+- **All**: also the stations scheduled now with no signal at their frequency, in grey.
+- **Off**: no names.
+
+A name goes amber when the signal is 8 dB above the noise beside it. It stays amber
+until the signal is under 5 dB for 3 s, so names do not flicker. Names keep their place
+while the signal levels change.
+
+A name is a hint, not an identification: amber means *something* is on that frequency
+where the schedule has that station. It can be another station, or a schedule change.
+
+The name of the station you are tuned to shows in the strip above the spectrum.
+
+MENU > Spectrum > **Station knob**: each click of the tuning knob goes to the next
+station, up or down. With Heard, it goes to the next heard station on the screen first,
+then to the next one on the schedule. The knob's label on the right reads JUMP.
+
+Names show only below 30 MHz, not in WFM, and only when the clock is set (the schedule
+is in UTC). The list is for one season (B26, to 28 March 2027). After that, the strip
+shows "(old list)".
+
 ### Touch calibration
 
 ![Touch calibration](images/touch-cal.png)
@@ -420,6 +448,15 @@ Tune one on WFM:
 - Otherwise the radio keeps its own time, which FT8 or the PC set more accurately. The real-time
 clock can drift over weeks. If FT8 signals show on the waterfall but nothing decodes,
 set the clock again.
+
+**Clock from WWV.** The WWV decoder sets the clock from the WWV and WWVH time signals
+(see [Decoders: WWV](Decoders#wwv-time-signals)).
+
+**The clock learns its own drift.** While the radio is on, it compares the real-time
+clock with its main oscillator (the TCXO) for 2 hours. If the clock is more than 0.7 ppm
+fast or slow, the radio trims it. The trim stays in the settings, and the radio
+measures again. A clock crystal can be 30 ppm out, which is 2.6 s a day. The console
+command `status` shows the trim.
 
 ### My locator
 
