@@ -124,6 +124,9 @@ The browser remembers the port, so the page reconnects by itself next time.
 - The buttons under the screen do the same. **Reset settings** is the same as holding
   both knobs (it asks first).
 - **Screenshot** saves the screen as a PNG. **Size** scales the screen copy.
+- **Sync time** sets the radio's clock (and its RTC) to the computer's time, in UTC. Use it
+  when the computer keeps its clock by the internet (NTP), which most do. Needs firmware
+  from 2026-12-26 on; older firmware ignores it.
 
 ### Listen
 

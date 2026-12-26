@@ -169,7 +169,7 @@ go straight back to 160 kHz.
 | Hold MENU 0.8 s | Inverted colours on / off. Kept when the radio is off. The PC screen mirror still shows normal colours. |
 | Tap the battery | Its voltage for 2 s. |
 | Tap the NR box (right rail, bottom) | NR OFF → NR (spectral) → NR N (neural) → NR OFF. |
-| Power button, short / hold 1.5 s | Display off and on / save the settings and power off. Before it goes off, the speaker sends AR (·−·−·, "end of message") in Morse at 20 wpm. It plays at your volume, but never quieter than volume 40, so you hear it at volume 0 too. |
+| Power button, short / hold 1.5 s | Display off and on / save the settings and power off. With the display off the radio keeps receiving and the knobs still tune and set the volume. The display and the touch panel are switched off completely, so they add no noise to the receiver; a touch does not wake the display, a short press does. Before it goes off, the speaker sends AR (·−·−·, "end of message") in Morse at 20 wpm. It plays at your volume, but never quieter than volume 40, so you hear it at volume 0 too. |
 | Volume-knob button held at power-on | USB DFU bootloader, for installing firmware (as stock). |
 
 Settings are saved to the FRAM 4 s after the last change, and at power-off. An orange
@@ -339,15 +339,20 @@ opens the radiosonde types and HORUS. See [[Decoders]].
 
 ![MENU, Radio](images/menu.png)
 
-Works as DSP does.
+Works as DSP does. A category with more settings than fit on the screen (Spectrum) has
+two pages: tap **More** at the bottom for the rest, **Back** at the top to return. The
+tuning knob also moves through every setting, turning the page as it goes.
 
 - **Radio:** antenna (50 Ohm or Hi-Z), preamp, attenuator, RF gain, LNA gain
   reduction, mixer gain reduction, frequency correction (ppm; see
   [Frequency correction](#frequency-correction)).
 - **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
-  inverted colours.
-- **Spectrum:** averaging, range, colours, panorama share, waterfall delay and gain,
-  DC reject, Stations and Station knob (see below).
+  inverted colours. Brightness 100 is the quietest for the receiver: the backlight is then
+  on steadily, with no dimming pulses at all.
+- **Spectrum:** averaging, range, colours, panorama share, waterfall delay, gain and
+  gamma, DC reject, Stations and Station knob (see below). Waterfall gamma (0.5–2.0, 1.0
+  by default) shapes the waterfall's colours: below 1.0 weak signals stand out more,
+  above 1.0 the noise goes darker.
 - **Decoders:** Min SNR (hides weaker FT8, FT4 and WSPR decodes), RTTY baud, shift
   and reverse (see [Decoders: RTTY](Decoders#rtty)), ISM channel (see
   [Decoders: ISM](Decoders#ism)), My locator.
