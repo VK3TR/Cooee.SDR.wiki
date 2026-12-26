@@ -121,6 +121,33 @@ one on each half, to go straight back to 160 kHz.
 The tuner settles in under 1 ms after a retune, so each piece is clean. Only the middle
 ±60 kHz of each 160 kHz piece is used: near the edges, signals from outside fold back in.
 
+### Narrow spectrum
+
+The three **narrow** zooms show 20 kHz, 10 kHz and 5 kHz around the tuned frequency. Hold
+the left half of the spectrum for 0.8 s at 40 kHz to go to 20 kHz, and again for 10 kHz
+and 5 kHz. Hold the right half to go back one step, or put two fingers on the spectrum to
+go straight back to 160 kHz.
+
+![Narrow spectrum, 5 kHz: the WWVH carrier on 15 MHz and its tones](images/narrow5k.png)
+
+- **More detail:** each column of the display is 53 Hz (20 kHz), 26 Hz (10 kHz) or 13 Hz
+  (5 kHz) wide, against 105 Hz at 40 kHz. You can see a CW signal's keying, the shape of an
+  SSB voice, and two carriers a few hertz apart.
+- **How it works:** the radio takes the signal 10 kHz either side of the tuned frequency,
+  at a lower sample rate, and makes the spectrum from that. The views do not show anything
+  beyond ±10 kHz.
+- **Decoders and audio keep running**, as at the other zooms.
+- **The waterfall is slower:** about 15 rows a second at 20 and 10 kHz, and 8 at 5 kHz.
+  Finer detail needs a longer piece of the signal.
+- **Levels:** a carrier reads the same dBm as at the other zooms. The noise floor reads
+  7 dB (20 and 10 kHz) or 10 dB (5 kHz) lower, because each column holds less noise. The
+  scale moves down by as much, so the floor stays in the same place on the screen.
+- **Tap to tune** works as at the other zooms. It looks for a signal within about 630 Hz
+  of your finger, then tunes to the exact peak or voice edge.
+- **Frequency accuracy:** the views show where the radio thinks a signal is. If a station
+  you know is exact (for example WWV on 15 MHz) sits off the marker, the radio's reference
+  is off; correct it with MENU > Radio > Freq correction.
+
 ## Knobs and touch
 
 | Control | Action |
@@ -132,8 +159,8 @@ The tuner settles in under 1 ms after a retune, so each piece is clean. Only the
 | Both knob buttons held | Reset all settings to defaults (stock manual §6.1). |
 | Any knob button on a screen | Back to the main screen. |
 | Tap the spectrum or waterfall | Tune onto the signal under your finger: AM and SAM to the carrier (nearest kHz), NFM to its centre, CW so the tone is at the filter's pitch, USB and LSB to the edge of the voice (nearest 50 Hz). With no signal there: the nearest kHz to your finger. WFM tunes where you tap. |
-| Hold the left half of the spectrum or waterfall 0.8 s | One width narrower: 960 → 480 → 160 → 80 → 40 kHz. At 40 kHz it stays. |
-| Hold the right half of the spectrum or waterfall 0.8 s | One width wider: 40 → 80 → 160 → 480 → 960 kHz. At 960 kHz it stays. See [Wide spectrum](#wide-spectrum). |
+| Hold the left half of the spectrum or waterfall 0.8 s | One width narrower: 960 → 480 → 160 → 80 → 40 → 20 → 10 → 5 kHz. At 5 kHz it stays. See [Narrow spectrum](#narrow-spectrum). |
+| Hold the right half of the spectrum or waterfall 0.8 s | One width wider: 5 → 10 → 20 → 40 → 80 → 160 → 480 → 960 kHz. At 960 kHz it stays. See [Wide spectrum](#wide-spectrum). |
 | Two fingers on the spectrum or waterfall, one on each half | 160 kHz |
 | Tap the decoder lines | Enlarge the decoder text (12 lines); tap again for the normal layout. |
 | Hold the decoder lines 0.8 s | Clear them. |
