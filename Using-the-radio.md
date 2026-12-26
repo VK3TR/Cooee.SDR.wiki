@@ -146,7 +146,8 @@ go straight back to 160 kHz.
   of your finger, then tunes to the exact peak or voice edge.
 - **Frequency accuracy:** the views show where the radio thinks a signal is. If a station
   you know is exact (for example WWV on 15 MHz) sits off the marker, the radio's reference
-  is off; correct it with MENU > Radio > Freq correction.
+  is off; correct it with MENU > Radio > Freq correction (see
+  [Frequency correction](#frequency-correction)).
 
 ## Knobs and touch
 
@@ -341,7 +342,8 @@ opens the radiosonde types and HORUS. See [[Decoders]].
 Works as DSP does.
 
 - **Radio:** antenna (50 Ohm or Hi-Z), preamp, attenuator, RF gain, LNA gain
-  reduction, mixer gain reduction, frequency correction (Hz).
+  reduction, mixer gain reduction, frequency correction (ppm; see
+  [Frequency correction](#frequency-correction)).
 - **Display:** brightness minimum and maximum, dim and sleep times, LCD sleep, font,
   inverted colours.
 - **Spectrum:** averaging, range, colours, panorama share, waterfall delay and gain,
@@ -399,6 +401,30 @@ Notes on some settings:
   make.
 
 ![MENU, Touch](images/menu-touch.png)
+
+### Frequency correction
+
+MENU > Radio > Freq correction corrects the error of the radio's reference oscillator,
+in ppm (parts per million). It moves the tuner itself, so every frequency is
+corrected: the dial, the spectrum, the decoders and CAT. The error grows with frequency:
+1 ppm is 1 Hz at 1 MHz, 15 Hz at 15 MHz, and 500 Hz at 500 MHz. Tap the row, then turn the
+volume knob: each click is 0.01 ppm. The range is ±200 ppm. On medium wave and low HF
+a small change moves a signal by only a hertz or two, which is hard to see.
+
+To calibrate:
+1. Tune to a carrier whose frequency is exact: the time signals WWV, WWVH or BPM on 5,
+   10 or 15 MHz, or a signal generator. A higher frequency gives a more accurate result.
+   Set the correction to 0.00 ppm first.
+2. Measure how far off the carrier reads, in Hz. Positive means the radio reads high.
+   The 5 kHz spectrum view shows it to about 10 Hz. For better: in USB, tune exactly
+   1 kHz below the carrier and measure the tone with a tuner app on a phone; its
+   difference from 1000 Hz is the error.
+3. Set the correction to that error divided by the frequency in MHz, in ppm. Example: a
+   carrier at 15 MHz reads 132 Hz high: 132 ÷ 15 = 8.80 ppm.
+4. Check the carrier again. It should now sit on the marker.
+
+The value is stored as Hz of error at 100 MHz (8.80 ppm = 880). Builds before 2026-12-26
+showed that number in Hz.
 
 ### Station names
 
