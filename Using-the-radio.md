@@ -384,6 +384,12 @@ firmware. Each name has a small tick at its frequency.
 - **All**: also the stations scheduled now with no signal at their frequency, in grey.
 - **Off**: no names.
 
+![Station names on the 19 m broadcast band](images/stations-19m.png)
+
+19 m (15.28 to 15.44 MHz) at 04:53 UTC with Stations: Heard. Each name sits over a
+signal, with its tick at the frequency. The radio is tuned to 15.360 MHz, so the strip
+above the spectrum shows that station's name: Sound of Hope.
+
 A name goes amber when the signal is 8 dB above the noise beside it. It stays amber
 until the signal is under 5 dB for 3 s, so names do not flicker. Names keep their place
 while the signal levels change.
