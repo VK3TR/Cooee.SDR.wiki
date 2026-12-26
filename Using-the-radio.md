@@ -168,7 +168,7 @@ go straight back to 160 kHz.
 | Hold MENU 0.8 s | Inverted colours on / off. Kept when the radio is off. The PC screen mirror still shows normal colours. |
 | Tap the battery | Its voltage for 2 s. |
 | Tap the NR box (right rail, bottom) | NR OFF → NR (spectral) → NR N (neural) → NR OFF. |
-| Power button, short / hold 1.5 s | Display off and on / save the settings and power off. |
+| Power button, short / hold 1.5 s | Display off and on / save the settings and power off. Before it goes off, the speaker sends AR (·−·−·, "end of message") in Morse at 20 wpm. It plays at your volume, but never quieter than volume 40, so you hear it at volume 0 too. |
 | Volume-knob button held at power-on | USB DFU bootloader, for installing firmware (as stock). |
 
 Settings are saved to the FRAM 4 s after the last change, and at power-off. An orange
