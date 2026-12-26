@@ -184,6 +184,26 @@ Then set the clock once (needed for FT8, FT4 and WSPR). From a copy of the repos
 the knob method does not work, switch the radio off, fit jumpers **JP1 and JP3**
 (BOOT0), and switch it on: it starts in DFU mode. Remove the jumpers afterwards.
 
+## If the radio loops at the splash screen
+
+The images built from commit `6698478` to `2748282` (25 December 2026) start once after
+flashing, then loop at the splash screen from every power-on
+([issue #21](https://github.com/VK3TR/Cooee.SDR/issues/21)). Image `a8b2de1` and later
+fix it. To recover a radio that loops:
+
+1. If the radio does not respond to the power button, it must lose all power before it
+   can start in DFU mode. Do one of these:
+   - **Let the battery go flat.** Unplug the USB cable and leave the radio until the
+     screen goes dark. This needs no tools, but it can take some hours. Then hold the
+     volume-knob button while you connect the USB cable, because the radio can start as
+     soon as it gets power.
+   - **Disconnect the battery** and unplug the USB cable, then wait about 10 seconds.
+     This is faster, but it requires you to open the case and de-solder the battery
+     wire. A switch in the battery wire makes this easier.
+2. Put the radio in DFU mode with the volume-knob button
+   ([step 2](#2-put-the-radio-in-dfu-mode)). The screen stays dark; this is correct.
+3. Install the latest image ([step 4](#4-install), or from the browser).
+
 ## Install a later version
 
 While Cooee SDR runs, you do not need the knob. Type `dfu` on the serial console and
